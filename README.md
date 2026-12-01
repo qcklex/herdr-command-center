@@ -56,6 +56,53 @@ Tools it also builds the speech helper; without them spoken commands are off and
 4. **Approve risky work.** A held command appears under "Needs your OK" with the reason. Approve it or cancel it.
 5. **Arrange herdr.** Turn the armed switch on, then open, rename, move or close spaces, tabs and panes.
 
+## Spaces, orchestrators and the Spaces Orchestrator
+
+The Command Center assumes you organise herdr like this:
+
+    You → Command Center → Spaces Orchestrator → space → tab → that tab's orchestrator → agent
+
+- A **space** is a herdr workspace, usually one per project or area ("Growth", "Research").
+- Each space, and each tab in it, has an **orchestrator**: its lead agent. The app treats an agent called
+  `orchestrator`, `lead`, `chief` or `pm` (for example `growth-lead`) as the lead, or the only agent when there is
+  just one. The lead takes a task and hands parts of it to the worker agents beside it.
+- The **Spaces Orchestrator** is one extra agent that sits above all spaces. It lives in its own space, also
+  called "Spaces Orchestrator", and its agent name is `spaces-orchestrator`.
+
+### What the Spaces Orchestrator does
+
+Whatever you type or say is sent to the Spaces Orchestrator inside an envelope: your words, the destination you
+fixed (if any), and the instruction to understand it first. No other agent receives your raw words. For each
+command it:
+
+1. Works out what you mean, fixing dictation slips ("da lead" is probably `da-lead`).
+2. Picks the space, tab and agent, preferring a tab's orchestrator over a worker pane.
+3. Writes a clear task in its own words and sends it there with `herdr agent prompt`.
+4. Replies in at most three lines: what it understood, where it sent it (space › tab › agent) and the status.
+   The Command Center shows that reply, and the route, next to your command in the log.
+
+For a status question it reads the relevant pane and answers; it sends nothing. If more than one agent could fit,
+it asks you one short question instead of guessing. It never answers an approval for a blocked agent.
+
+### Choosing the destination yourself
+
+The order is: a target on that command, then **Details › Send to**, then a space selected on the map, then the
+Spaces Orchestrator decides.
+
+- **Click a space on the map.** What you say or type next is for that space's orchestrator. A bar above the input
+  names who gets it before anything is sent. The choice lapses after 10 minutes.
+- **Details › Send to.** Pick a pane, a tab or a space as the fixed destination.
+- **A blocked agent.** Approve, decline or a typed answer goes straight to that agent as keystrokes for its dialog.
+
+If the Spaces Orchestrator is missing, or the destination you fixed is gone, nothing is sent and the log says so.
+
+### Setting it up
+
+1. In herdr, create a space called "Spaces Orchestrator" and start an agent in it named `spaces-orchestrator`.
+2. Give that agent the role brief in `docs/agents/spaces-orchestrator-brief.md` as its first message. It answers
+   `READY`.
+3. In each other space, name the lead agent so it can be recognised (`<space>-lead`, `<space>-pm`, `orchestrator`).
+
 ## Tests
 
     npm test                         # type check, lint, feature map, unit tests; no herdr needed
