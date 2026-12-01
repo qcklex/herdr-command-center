@@ -21,9 +21,9 @@ export function sampleRows(panes) {
     { minutesAgo: 38, row: { id: 801, text: 'Run the weekly report now.', via: 'typed', kind: 'do', target: P('growth-pm') ? { scope: 'pane', pane_id: P('growth-pm').id, label: 'Agent: growth-pm' } : { scope: 'any' },
       status: 'not_done', reason: 'The agent is blocked on an approval, so herdr refused the prompt. The app never answers an approval for you.',
       steps: step(['done', 'Read it'], ['done', 'Acme'], ['done', 'Growth'], ['bypassed', 'Not needed'], ['stop', 'growth-pm is blocked']), ...route('growth-pm') } },
-    { minutesAgo: 27, row: { id: 802, text: 'Where does the Gemini receipt switch stand?', via: 'voice', kind: 'ask', target: P('da-lead') ? { scope: 'pane', pane_id: P('da-lead').id, label: 'Agent: da-lead' } : { scope: 'any' },
+    { minutesAgo: 27, row: { id: 802, text: 'Where does the Gemini receipt switch stand?', via: 'voice', kind: 'ask', target: P('web-lead') ? { scope: 'pane', pane_id: P('web-lead').id, label: 'Agent: web-lead' } : { scope: 'any' },
       status: 'done', rating: 'right', reply: 'Receipt parsing now calls the Gemini model first.\nTests: 41 pass, 0 fail. Not merged: waiting on the key rotation.',
-      steps: step(['done', 'Read it'], ['done', 'Acme'], ['done', 'Storefront'], ['done', 'da-lead'], ['done', 'Answered']), ...route('da-lead') } },
+      steps: step(['done', 'Read it'], ['done', 'Acme'], ['done', 'Storefront'], ['done', 'web-lead'], ['done', 'Answered']), ...route('web-lead') } },
     { minutesAgo: 9, row: { id: 803, text: 'Tell the Growth tab to draft the tick tock caption set for the launch.', via: 'voice', kind: 'do', target: { scope: 'any' },
       status: 'sent', steps: step(['done', 'Read it'], ['done', 'Acme'], ['done', 'Growth'], ['done', 'growth-pm'], ['now', 'Working on it']), ...route('growth-pm') } },
     { minutesAgo: 3, row: { id: 804, text: 'Ask the web builder what is left before the portfolio deploy.', via: 'voice', kind: 'ask', target: { scope: 'any' },
@@ -31,7 +31,7 @@ export function sampleRows(panes) {
     { minutesAgo: 1, row: { id: 805, text: 'Check the hosting refund and tell me when it lands.', via: 'typed', kind: 'do', target: { scope: 'any' },
       status: 'queued', steps: step(['now', 'Waiting to send'], ['todo', ''], ['todo', ''], ['todo', ''], ['todo', '']) } },
     { minutesAgo: 0, row: { id: 806, text: 'Email the client the new quote and mark the invoice paid.', via: 'voice', kind: 'do', target: { scope: 'any' },
-      status: 'needs_ok', reason: 'Two agents fit (da-lead, growth-pm). Sends a message, email or public post; Pays, buys or books something',
+      status: 'needs_ok', reason: 'Two agents fit (web-lead, growth-pm). Sends a message, email or public post; Pays, buys or books something',
       safety: { categories: ['mail', 'pay'], explain: 'Sends a message, email or public post; Pays, buys or books something' },
       steps: step(['stop', 'Needs your OK'], ['todo', ''], ['todo', ''], ['todo', ''], ['todo', ''])} },
   ];
@@ -48,8 +48,8 @@ export function sampleHistory(now = Date.now()) {
     row(3, 31, 0.8, { text: 'What is blocked right now?', status: 'done', rating: 'right', routedTo: { pane_id: 'w1:p1', name: 'sec-chief' }, reply: 'growth-pm is waiting on one approval.', steps: ok('Secretary', 'Chief', 'sec-chief', 'Answered') }),
     row(3, 28, 0.82, { text: 'Tell the web builder to rebuild the portfolio.', kind: 'do', status: 'done', rating: 'wrong', routedTo: { pane_id: 'w3:p1', name: 'blog-builder' }, reply: 'Rebuilt the blog instead.', steps: ok('Web, Blog, Portfolio', 'Main', 'blog-builder', 'Done') }),
     row(3, 24, 0.85, { text: 'Remember to check the hosting refund on Monday.', kind: 'remember', status: 'todo', steps: [] }),
-    row(2, 17, 1.7, { text: 'Run the migration on the staging database.', kind: 'do', status: 'not_done', routedTo: { pane_id: 'w2:p3', name: 'da-lead' }, reason: 'The agent is blocked on an approval, so herdr refused the prompt.', steps: chain(['done', 'Read it'], ['done', 'Acme'], ['done', 'Storefront'], ['bypassed', ''], ['stop', 'da-lead is blocked']) }),
-    row(2, 9, 1.75, { text: 'How many tests pass in the receipts package?', status: 'done', rating: 'right', routedTo: { pane_id: 'w2:p1', name: 'da-lead' }, reply: '41 pass, 0 fail.', steps: ok('Acme', 'Storefront', 'da-lead', 'Answered') }),
+    row(2, 17, 1.7, { text: 'Run the migration on the staging database.', kind: 'do', status: 'not_done', routedTo: { pane_id: 'w2:p3', name: 'web-lead' }, reason: 'The agent is blocked on an approval, so herdr refused the prompt.', steps: chain(['done', 'Read it'], ['done', 'Acme'], ['done', 'Storefront'], ['bypassed', ''], ['stop', 'web-lead is blocked']) }),
+    row(2, 9, 1.75, { text: 'How many tests pass in the receipts package?', status: 'done', rating: 'right', routedTo: { pane_id: 'w2:p1', name: 'web-lead' }, reply: '41 pass, 0 fail.', steps: ok('Acme', 'Storefront', 'web-lead', 'Answered') }),
     row(1, 4, 3.2, { text: 'Tell the Growth tab to draft the launch captions.', kind: 'do', status: 'done', rating: null, routedTo: { pane_id: 'w2:p2', name: 'growth-pm' }, reply: 'Drafted 12 captions.', steps: ok('Acme', 'Growth', 'growth-pm', 'Done') }),
   ];
 }
@@ -85,7 +85,7 @@ export function createDemoRouter({ store, choices, isDown = () => false, doneAft
   return {
     held,
     owns: id => id >= 801 && id <= 806,
-    approve(id) { if (held(id)) store.upsert({ id, reason: 'Two agents fit (da-lead, growth-pm). Pick one of them below. Approve alone cannot choose.' }); },
+    approve(id) { if (held(id)) store.upsert({ id, reason: 'Two agents fit (web-lead, growth-pm). Pick one of them below. Approve alone cannot choose.' }); },
     cancel(id) { store.upsert({ id, status: 'not_done', reason: 'You chose not to send it.', steps: chain(['stop', 'Cancelled'], ['todo', ''], ['todo', ''], ['todo', ''], ['todo', '']) }); },
     candidates: id => (held(id) ? choices().map(({ pane_id, name }) => ({ pane_id, name })) : null),
     choose(id, paneId) {
@@ -141,7 +141,7 @@ async function runLauncher() {
   const sec = await h.workspace('Secretary'); await c.request('tab.rename', { tab_id: sec.tab.tab_id, label: 'Chief' });
   await agent(sec.root_pane.pane_id, 'sec-chief', 'working');
   const cel = await h.workspace('Acme'); await c.request('tab.rename', { tab_id: cel.tab.tab_id, label: 'Storefront' });
-  await agent(cel.root_pane.pane_id, 'da-lead', 'idle');
+  await agent(cel.root_pane.pane_id, 'web-lead', 'idle');
   const growth = await pane(cel.workspace.workspace_id, 'Growth'); await agent(growth, 'growth-pm', 'blocked');
   const web = await h.workspace('Web, Blog, Portfolio'); await c.request('tab.rename', { tab_id: web.tab.tab_id, label: 'Main' });
   await agent(web.root_pane.pane_id, 'web-builder', 'unknown');
@@ -236,7 +236,7 @@ async function runProgram() {
     const startedAt = Date.now();
     const choices = () => {
       const out = [];
-      for (const w of core?.state?.model?.workspaces ?? []) for (const t of w.tabs) for (const p of t.panes) if (p.name === 'da-lead' || p.name === 'growth-pm') out.push({ pane_id: p.id, name: p.name, where: `${w.label} / ${t.label}` });
+      for (const w of core?.state?.model?.workspaces ?? []) for (const t of w.tabs) for (const p of t.panes) if (p.name === 'web-lead' || p.name === 'growth-pm') out.push({ pane_id: p.id, name: p.name, where: `${w.label} / ${t.label}` });
       return out;
     };
     const router = createDemoRouter({ store, choices, isDown: () => down });
@@ -508,7 +508,7 @@ async function runProgram() {
       });
       facts.ok = JSON.stringify(facts.pills.slice().sort()) === JSON.stringify(['Done', 'Needs your OK', 'Not done', 'Queued', 'Seen', 'Sent'])
         && facts.needsOkPanel === 1 && facts.rateButtons >= 4 && facts.reply && facts.chains >= 5 && facts.armedReady && facts.pillIdle === 'idle'
-        && facts.pickButtons.join() === 'Send to da-lead,Send to growth-pm' && facts.reportFlash === true && facts.reportCards === 3 && facts.reportNext >= 6
+        && facts.pickButtons.join() === 'Send to web-lead,Send to growth-pm' && facts.reportFlash === true && facts.reportCards === 3 && facts.reportNext >= 6
         && facts.accRate !== 'No rating yet' && facts.accBars === 4 && facts.accSegs.join() === 'right,unrated,wrong' && facts.exportJson === 'cc-accuracy/1' && facts.histRows === 6
         && facts.approveStaysHeld && facts.chooseWorks && facts.drawerOk && facts.paneTools?.read && facts.paneTools?.prompt && facts.paneTools?.keys && facts.stubHeard && facts.pillHeard === 'heard' && facts.typedRow;
     } catch (e) { facts.error = String(e?.message ?? e); }

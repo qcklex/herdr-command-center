@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createCommandStore } from '../../core/commands.mjs';
 import { sampleRows, STUB_PHRASE } from '../../tools/demo.mjs';
 
-const PANES = { 'growth-pm': { id: 'w1:p3' }, 'da-lead': { id: 'w2:p1' } };
+const PANES = { 'growth-pm': { id: 'w1:p3' }, 'web-lead': { id: 'w2:p1' } };
 const seed = (panes = PANES) => {
   const fake = { at: null };
   const store = createCommandStore({ clock: { now: () => fake.at ?? Date.now() } });
@@ -148,7 +148,7 @@ test('DM05 through the real bridge: Approve on the held row keeps it held and sa
   assert.equal(agents.length, 2, 'the fixture has two agents');
   const store = createCommandStore();
   const panes = {}; for (const a of agents) panes[a.name] = { id: a.pane_id };
-  for (const { row } of sampleRows({ 'growth-pm': { id: agents[1].pane_id }, 'da-lead': { id: agents[0].pane_id } })) store.upsert(row);
+  for (const { row } of sampleRows({ 'growth-pm': { id: agents[1].pane_id }, 'web-lead': { id: agents[0].pane_id } })) store.upsert(row);
   const router = createDemoRouter({ store, choices: () => agents, doneAfterMs: 30 });
   const b = await createBridge({ state: new FakeState(model), uiDir: UI, session: 'dm', commands: store, router, voiceIntervalMs: 0 });
   const post = (p, body) => new Promise(res => {

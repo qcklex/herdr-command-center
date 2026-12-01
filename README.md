@@ -75,7 +75,7 @@ Whatever you type or say is sent to the Spaces Orchestrator inside an envelope: 
 fixed (if any), and the instruction to understand it first. No other agent receives your raw words. For each
 command it:
 
-1. Works out what you mean, fixing dictation slips ("da lead" is probably `da-lead`).
+1. Works out what you mean, fixing dictation slips ("web lead" is probably `web-lead`).
 2. Picks the space, tab and agent, preferring a tab's orchestrator over a worker pane.
 3. Writes a clear task in its own words and sends it there with `herdr agent prompt`.
 4. Replies in at most three lines: what it understood, where it sent it (space › tab › agent) and the status.

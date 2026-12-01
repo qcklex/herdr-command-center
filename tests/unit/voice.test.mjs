@@ -500,7 +500,7 @@ test('M29 when the helper says speech permission is not needed, the hint asks on
 });
 
 test('M38 names for the recogniser: cleaned to one safe argument (no separator, control or direction characters, no leading dash, no doubles, bounded), and never sent in stub mode', () => {
-  assert.deepEqual(cleanVocab(['herdr', ' Herdr ', 'cx|chief', '--engine', 'a\u202eb\u0007', '', 42, null, 'x'.repeat(61), 'da-lead']), ['herdr', 'cx chief', 'a b', 'da-lead']);
+  assert.deepEqual(cleanVocab(['herdr', ' Herdr ', 'cx|chief', '--engine', 'a\u202eb\u0007', '', 42, null, 'x'.repeat(61), 'web-lead']), ['herdr', 'cx chief', 'a b', 'web-lead']);
   assert.equal(cleanVocab(Array.from({ length: 300 }, (_, i) => `name ${i}`)).length, VOCAB_MAX);
   assert.deepEqual(cleanVocab('herdr'), []); assert.deepEqual(cleanVocab(null), []);
   const a = setup(); assert.equal(a.voice.start({ locale: 'es-ES', vocab: ['uni-chief', 'Acme', 'uni-chief'] }), true);

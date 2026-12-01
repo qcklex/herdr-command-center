@@ -28,8 +28,8 @@ test('PH02 the list is capped, and remove / clear work', () => {
 test('PH03 with a file the history survives a restart; a damaged file starts empty', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cc-prompts.')), file = path.join(dir, 'prompts.json');
   try {
-    const p = createPrompts({ file }); p.add({ text: 'tell da-lead to draft the captions', kind: 'do' });
-    assert.deepEqual(createPrompts({ file }).list().map(x => [x.text, x.kind]), [['tell da-lead to draft the captions', 'do']]);
+    const p = createPrompts({ file }); p.add({ text: 'tell web-lead to draft the captions', kind: 'do' });
+    assert.deepEqual(createPrompts({ file }).list().map(x => [x.text, x.kind]), [['tell web-lead to draft the captions', 'do']]);
     fs.writeFileSync(file, '{oops'); assert.deepEqual(createPrompts({ file }).list(), []);
     fs.writeFileSync(file, JSON.stringify({ items: [{ text: 'ok' }, { text: '' }, null, 4] })); assert.deepEqual(createPrompts({ file }).list().map(x => x.text), ['ok']);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }

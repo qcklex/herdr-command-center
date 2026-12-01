@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../.
 const uiDir = path.join(root, 'ui');
 const pane = (id, name) => ({ id, agent: 'claude', name, status: 'idle' });
 const MODEL = { workspaces: [
-  { id: 'w1', label: 'Growth', tabs: [{ id: 'w1:t1', label: 'Captions', panes: [pane('w1:p1', 'growth-lead'), pane('w1:p2', 'da-writer')] }] },
+  { id: 'w1', label: 'Growth', tabs: [{ id: 'w1:t1', label: 'Captions', panes: [pane('w1:p1', 'growth-lead'), pane('w1:p2', 'web-writer')] }] },
   { id: 'w2', label: 'Finance', tabs: [{ id: 'w2:t1', label: 'Books', panes: [pane('w2:p1', 'ledger'), pane('w2:p2', 'auditor')] }] },
   { id: 'w3', label: 'Solo', tabs: [{ id: 'w3:t1', label: 'Main', panes: [pane('w3:p1', 'only-one')] }] },
   { id: 'w4', label: 'Two leads', tabs: [{ id: 'w4:t1', label: 'Main', panes: [pane('w4:p1', 'chief'), pane('w4:p2', 'orchestrator')] }] },
@@ -86,8 +86,8 @@ test('MS05 a selected tab goes to that tab\'s orchestrator and a selected agent 
   const m = createMapSelect({ getModel: () => MODEL });
   m.set({ tab_id: 'w1:t1' }); let d = m.describe(); assert.equal(d.scope, 'tab'); assert.equal(d.ok, true); assert.equal(d.orchestrator.name, 'growth-lead'); assert.equal(d.orchestrator.tab, 'Captions'); assert.equal(d.space, 'Growth');
   assert.deepEqual(m.target(), { scope: 'tab', tab_id: 'w1:t1', label: 'Growth › growth-lead' });
-  m.set({ pane_id: 'w1:p2' }); d = m.describe(); assert.equal(d.scope, 'pane'); assert.equal(d.orchestrator.name, 'da-writer'); assert.equal(d.how, 'explicit');
-  assert.deepEqual(m.target(), { scope: 'pane', pane_id: 'w1:p2', label: 'Growth › da-writer' });
+  m.set({ pane_id: 'w1:p2' }); d = m.describe(); assert.equal(d.scope, 'pane'); assert.equal(d.orchestrator.name, 'web-writer'); assert.equal(d.how, 'explicit');
+  assert.deepEqual(m.target(), { scope: 'pane', pane_id: 'w1:p2', label: 'Growth › web-writer' });
   m.set({ tab_id: 'w2:t1' }); d = m.describe(); assert.equal(d.ok, false); assert.match(d.note, /asked which one/);
   m.set({ tab_id: 'w9:t9' }); d = m.describe(); assert.equal(d.ok, false); assert.match(d.note, /not there any more/); m.set({ pane_id: 'w9:p9' }); assert.match(m.describe().note, /not there any more/);
   for (const bad of [{ tab_id: 'x' }, { pane_id: 'w1:p1; rm' }, { tab_id: 'w1:t1', pane_id: 'w1:p1' }, { tab_id: 5 }, {}]) assert.throws(() => m.set(bad), SelectError, JSON.stringify(bad));
@@ -97,7 +97,7 @@ test('MS05 a selected tab goes to that tab\'s orchestrator and a selected agent 
   const post = body => new Promise((res, rej) => { const r = http.request({ host: '127.0.0.1', port: b.port, path: '/api/map/target', method: 'POST', agent: false, headers: { host: `127.0.0.1:${b.port}`, cookie, origin: `http://127.0.0.1:${b.port}`, 'content-type': 'application/json' } }, resp => { let t = ''; resp.on('data', x => { t += x; }); resp.on('end', () => res({ status: resp.statusCode, json: JSON.parse(t) })); }); r.on('error', rej); r.end(JSON.stringify(body)); });
   try {
     const r = await post({ tab_id: 'w1:t1' }); assert.equal(r.status, 200); assert.equal(r.json.target.scope, 'tab'); assert.equal(r.json.target.orchestrator.name, 'growth-lead');
-    assert.equal((await post({ pane_id: 'w1:p2' })).json.target.orchestrator.name, 'da-writer');
+    assert.equal((await post({ pane_id: 'w1:p2' })).json.target.orchestrator.name, 'web-writer');
     assert.equal((await post({ tab_id: 'w1:t1', pane_id: 'w1:p1' })).status, 400); assert.equal((await post({ tab_id: 'nope' })).status, 400);
     assert.equal((await post({})).json.target, null);
   } finally { await b.close(); }

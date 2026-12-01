@@ -9,12 +9,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const map = fs.readFileSync(path.join(root, 'ui/map.js'), 'utf8');
 const block = map.slice(map.indexOf('// BEGIN parse-allocation'), map.indexOf('// END parse-allocation'));
 const parse = new Function(`${block}\nreturn parseAllocation;`)();
-const A = ['da-lead', 'builder', 'a31', 'growth-writer'], T = ['Captions', 'Web', 'tab 2'], S = ['Growth', 'Acme', 'Festival 2027'];
+const A = ['web-lead', 'builder', 'a31', 'growth-writer'], T = ['Captions', 'Web', 'tab 2'], S = ['Growth', 'Acme', 'Festival 2027'];
 
 test('MF01 parseAllocation reads "space > tab > agent" from a reply, however it is punctuated', () => {
   assert.deepEqual(parse('Sent to Growth › Captions › growth-writer. It is working.', A, T, S), { agent: 'growth-writer', tab: 'Captions', space: 'Growth' });
   assert.deepEqual(parse('Growth > tab 2 > a31 (idle)', A, T, S), { agent: 'a31', tab: 'tab 2', space: 'Growth' });
-  assert.deepEqual(parse('**Festival 2027** → `Web` → `da-lead`\nStatus: working', A, T, S), { agent: 'da-lead', tab: 'Web', space: 'Festival 2027' });
+  assert.deepEqual(parse('**Festival 2027** → `Web` → `web-lead`\nStatus: working', A, T, S), { agent: 'web-lead', tab: 'Web', space: 'Festival 2027' });
 });
 test('MF02 it never guesses: no chain, an unknown agent, or a name that is only part of another word gives null', () => {
   assert.deepEqual(parse('Done, thanks.', A, T, S), { agent: null, tab: null, space: null });
@@ -24,7 +24,7 @@ test('MF02 it never guesses: no chain, an unknown agent, or a name that is only 
   assert.deepEqual(parse('', A, T, S), { agent: null, tab: null, space: null }); assert.deepEqual(parse(null, A, T, S), { agent: null, tab: null, space: null });
 });
 test('MF03 text is data: a reply with markup, a very long reply, or odd characters only ever yields names from the lists', () => {
-  const r = parse('<img src=x onerror=alert(1)> › <b>Captions</b> › da-lead' + ' x'.repeat(5000), A, T, S);
+  const r = parse('<img src=x onerror=alert(1)> › <b>Captions</b> › web-lead' + ' x'.repeat(5000), A, T, S);
   assert.ok([null, ...A].includes(r.agent)); assert.ok([null, ...T].includes(r.tab)); assert.ok([null, ...S].includes(r.space));
   assert.doesNotThrow(() => parse('a › b › (((', ['(((', '[x', 'a.b*'], ['['], ['\\']));
 });

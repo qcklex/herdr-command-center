@@ -25,7 +25,7 @@ The map is the first thing in the window. It never shows everything at once, so 
 
 ### The prompt travelling inside the map
 
-The middle node of the map is the **Spaces Orchestrator**. The herdr space that holds that agent is not drawn a second time; every other space keeps its herdr name (the Secretary space is called Secretary). Click the middle node to see the herdr space, the agent and what it is doing. When a command goes through, a light runs from You to the middle node. When the orchestrator answers with where it sent the prompt (for example "Growth > Captions > da-lead"), a glowing arc carries the prompt from the middle node (Spaces Orchestrator) to that agent, and a caption at the bottom right of the map names the agent and the words. If that space is not open the light lands on the space. If the reply names no agent, only the orchestrator pulses. Commands that name an agent directly keep the plain Secretary-to-agent light. With "reduce motion" on, the arc is drawn without the moving light.
+The middle node of the map is the **Spaces Orchestrator**. The herdr space that holds that agent is not drawn a second time; every other space keeps its herdr name (the Secretary space is called Secretary). Click the middle node to see the herdr space, the agent and what it is doing. When a command goes through, a light runs from You to the middle node. When the orchestrator answers with where it sent the prompt (for example "Growth > Captions > web-lead"), a glowing arc carries the prompt from the middle node (Spaces Orchestrator) to that agent, and a caption at the bottom right of the map names the agent and the words. If that space is not open the light lands on the space. If the reply names no agent, only the orchestrator pulses. Commands that name an agent directly keep the plain Secretary-to-agent light. With "reduce motion" on, the arc is drawn without the moving light.
 
 ### The to-do drawer
 
@@ -95,7 +95,7 @@ Drop a screenshot, a file or a folder **anywhere on the window**. You can also p
 
 ### Where the prompt goes
 
-Sending is **on** in the packaged app. A command that names an agent ("tell da-lead ...") goes straight to it. A command that names none goes to the **Spaces Orchestrator**, an agent in its own space, also called "Spaces Orchestrator" (its role brief is `docs/agents/spaces-orchestrator-brief.md`). It decides the space, tab and agent, and answers in the log. If two agents could fit, the command is held as **Needs your OK** and you pick. An agent that is blocked waiting for you is never typed into.
+Sending is **on** in the packaged app. A command that names an agent ("tell web-lead ...") goes straight to it. A command that names none goes to the **Spaces Orchestrator**, an agent in its own space, also called "Spaces Orchestrator" (its role brief is `docs/agents/spaces-orchestrator-brief.md`). It decides the space, tab and agent, and answers in the log. If two agents could fit, the command is held as **Needs your OK** and you pick. An agent that is blocked waiting for you is never typed into.
 Change the receiving agent under **More > Send prompts to** (a name or pane id). The panel says whether that agent exists right now.
 
 ## Waiting for you: answer an agent without opening its pane
