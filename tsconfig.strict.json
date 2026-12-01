@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "strict": true
+  },
+  "include": [
+    "core/armed.mjs",
+    "core/attachments.mjs",
+    "core/herdr_cli.mjs",
+    "core/model.mjs",
+    "core/prompts.mjs",
+    "core/view.mjs",
+    "phone/*.mjs"
+  ]
+}

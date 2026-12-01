@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+data/
+native/cc-listen/bin/
+dist/
+dist
+tools/tla/tla2tools.jar

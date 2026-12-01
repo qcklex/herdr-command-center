@@ -1,0 +1,21 @@
+id = "herdr-command-center"
+name = "Command Center"
+version = "0.0.1"
+min_herdr_version = "0.9.3"
+description = "Desktop window for herdr: a live board of spaces, tabs, panes and agents, typed and spoken commands with a safety hold, and an optional paired-phone page over Tailscale"
+platforms = ["macos"]
+
+[[build]]
+command = ["npm", "ci", "--no-audit", "--no-fund"]
+
+[[build]]
+command = ["node", "node_modules/electron/install.js"]
+
+[[build]]
+command = ["node", "bin/plugin_build_voice.mjs"]
+
+[[actions]]
+id = "open"
+title = "Open Command Center"
+contexts = ["workspace", "pane"]
+command = ["node", "bin/plugin_open.mjs"]

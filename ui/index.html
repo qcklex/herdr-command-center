@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>herdr Command Center</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="skips"><a class="skip" href="#heard">Skip to the command box</a><a class="skip" href="#spaces">Skip to workspaces</a><a class="skip" href="#h-log">Skip to the command log</a></div>
+<div class="wrap" id="page">
+  <header>
+    <div class="head-row">
+      <h1>herdr Command Center</h1>
+      <div class="head-tools">
+        <div class="themepick" id="themepick" role="group" aria-label="Colour theme"><button type="button" data-theme-set="auto" aria-pressed="true">Default</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></div>
+        <button type="button" class="kbd-btn" id="wl-open" aria-haspopup="dialog">How it works</button>
+        <button type="button" class="kbd-btn" id="kbd-open" aria-haspopup="dialog" aria-keyshortcuts="?">Shortcuts <kbd>?</kbd></button>
+        <p class="live" id="live" role="status"><span class="st unknown" aria-hidden="true"></span><span class="live-text">Connecting</span></p>
+      </div>
+    </div>
+    <p class="sub" id="summary">Waiting for the first snapshot.</p>
+    <ul class="legend" id="legend" aria-label="Agents by status">
+      <li data-s="working" title="An agent is running."><span class="st working" aria-hidden="true"></span><span>Working</span><b>0</b></li>
+      <li data-s="blocked" title="Waiting for you: an approval or a question is open."><span class="st blocked" aria-hidden="true"></span><span>Blocked</span><b>0</b></li>
+      <li data-s="done" title="An agent finished and nobody has looked at the result yet."><span class="st done" aria-hidden="true"></span><span>Done</span><b>0</b></li>
+      <li data-s="idle" title="An agent is ready and not working."><span class="st idle" aria-hidden="true"></span><span>Idle</span><b>0</b></li>
+      <li data-s="unknown" title="herdr cannot tell what this agent is doing."><span class="st unknown" aria-hidden="true"></span><span>Unknown</span><b>0</b></li>
+    </ul>
+    <p class="meta clamp2" id="meta">&nbsp;</p>
+  </header>
+  <main id="main">
+  <section class="panel cmd voice" id="command" aria-labelledby="h-cmd">
+    <div class="row-between">
+      <h2 class="eyebrow" id="h-cmd">Tell the Spaces Orchestrator</h2>
+      <p class="hint">Speak with the floating pill or the mic here, or type. You do not pick a kind or a target first: the Spaces Orchestrator works it out.</p>
+    </div>
+    <div class="callout" id="cmd-off" hidden>
+      <span class="st unknown" aria-hidden="true"></span>
+      <span><b>Not connected yet.</b> <span id="cmd-off-body">The Command Center app does not have the voice and command parts yet. The board below keeps working.</span>
+      <span class="inline"><button type="button" class="btn ghost" id="cmd-recheck">Check again</button></span></span>
+    </div>
+    <div class="vgrid">
+      <div class="mic-col">
+        <button type="button" class="mic" id="mic" data-state="idle" aria-describedby="mic-help">
+          <span class="mic-badge" aria-hidden="true"><span class="st idle" id="mic-badge-glyph"></span></span>
+          <svg class="mic-ico" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="mic-label" id="mic-label">Click to talk</span>
+          <kbd class="mic-key" id="mic-key">Option+Space</kbd>
+        </button>
+        <div class="meter" id="meter" role="meter" aria-label="Microphone level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="meter-text" id="meter-text">Mic is off</p>
+        <p class="hint mic-help" id="mic-help">Click once to start, click again to stop. Or press and hold while you speak, and let go to stop. Option+Space from any app works as the pill does.</p>
+      </div>
+      <div class="say-col">
+        <p class="vstate" id="vstate" role="status" aria-live="polite"><span class="st idle" id="vglyph" aria-hidden="true"></span><b id="vword">Idle</b><span id="vtext">Click the mic and speak, or type below.</span></p>
+        <div class="field">
+          <label for="heard">What I heard</label>
+          <textarea id="heard" rows="3" maxlength="8000" placeholder="Your words appear here. You can always type or fix them."></textarea>
+        </div>
+        <div class="attach" id="attach" hidden>
+          <ul class="attach-list" id="attach-list" aria-label="Files that go with your next command" hidden></ul>
+          <div class="inline">
+            <button type="button" class="btn ghost" id="attach-pick">Attach files</button>
+            <input type="file" id="attach-input" multiple hidden>
+            <span class="hint">Or drop screenshots and files anywhere on this window, or paste an image into the box. They go with your next command.</span>
+          </div>
+          <p class="msg" id="attach-msg" role="status" aria-live="polite" hidden></p>
+        </div>
+        <div class="heard-actions" id="hactions" hidden>
+          <span class="cd" id="cd" role="timer"><span class="cd-bar" aria-hidden="true"><i></i></span><b id="cd-text">Sends in 3 s</b></span>
+          <button type="button" class="btn ghost" id="b-cancel">Cancel</button>
+          <button type="button" class="btn ghost" id="b-edit">Edit</button>
+          <button type="button" class="btn" id="b-now">Send now</button>
+        </div>
+        <div class="inline" id="typed-row">
+          <button type="button" class="btn" id="b-submit">Send</button>
+          <span class="hint" id="b-submit-hint">Typed text and speech follow the same rules. Flagged words always wait for your click.</span>
+        </div>
+        <div class="callout bad" id="blocked-help" hidden>
+          <span class="st blocked" aria-hidden="true"></span>
+          <span><b id="blocked-title">The microphone is blocked.</b> <span id="blocked-body"></span> You can keep typing in the box above.
+          <span class="inline"><button type="button" class="btn" id="b-allow">Allow microphone and speech</button> <button type="button" class="btn ghost" id="b-settings">Open System Settings</button></span></span>
+        </div>
+        <section class="ask-ok safety-voice" id="needsok" aria-labelledby="h-needsok" hidden>
+          <p class="so-head"><span class="st blocked" aria-hidden="true"></span><b id="h-needsok" tabindex="-1">Needs your OK. No countdown.</b></p>
+          <ul class="okl" id="needsok-list"></ul>
+          <p class="so-why">Mail, payments, deletes, credentials, pushes and installs always wait for a click. Saying "yes" does nothing.</p>
+        </section>
+        <p class="msg" id="cmd-msg" role="status" aria-live="polite" hidden></p>
+        <details class="details" id="details">
+          <summary><span class="eyebrow">Details</span><span class="understood" id="understood">Nothing to send yet</span><span class="chip" id="changed" hidden>Changed by you</span></summary>
+          <div class="details-body">
+            <fieldset class="field seg" id="cmd-kind">
+              <legend>Kind</legend>
+              <label><input type="radio" name="kind" value="auto" checked><span>Auto</span></label>
+              <label><input type="radio" name="kind" value="do"><span>Do</span></label>
+              <label><input type="radio" name="kind" value="ask"><span>Ask</span></label>
+              <label><input type="radio" name="kind" value="remember"><span>Remember</span></label>
+            </fieldset>
+            <div class="field">
+              <label for="cmd-target">Send to</label>
+              <select id="cmd-target"><option value="any" selected>Spaces Orchestrator decides (recommended)</option></select>
+            </div>
+            <p class="hint">Every prompt goes through the Spaces Orchestrator, which understands it first; nothing is ever passed to an agent as raw words. Leave this alone and it decides where the prompt goes. Pick a target and that is where it must go. Opening this pauses the countdown. Anything you change here is marked "Changed by you".</p>
+          </div>
+        </details>
+        <details class="phist vtodo" id="vtodo">
+          <summary><span class="eyebrow">To-do</span><span class="understood" id="vtodo-n">Second brain, Notion and tabs</span></summary>
+          <div class="phist-body" id="vtodo-body"></div>
+        </details>
+        <details class="phist phone" id="phone" hidden>
+          <summary><span class="eyebrow">Phone</span><span class="understood" id="phone-n">Off</span></summary>
+          <div class="phist-body" id="phone-body">
+            <p class="hint">Send commands and read replies from your iPhone. The phone reaches this Mac over Tailscale only; nothing is opened to the internet. Commands that need your OK still wait for a click here.</p>
+            <ol class="phone-steps" id="phone-steps"></ol>
+            <p class="phone-row"><button type="button" class="btn" id="phone-toggle">Turn on</button><button type="button" class="btn" id="phone-pair" hidden>Pair a phone</button></p>
+            <div class="phone-code" id="phone-code" hidden>
+              <p>On the iPhone, open <b id="phone-addr"></b> in Safari and type this code:</p>
+              <p class="phone-digits" id="phone-digits" aria-live="polite"></p>
+              <p class="hint" id="phone-until"></p>
+            </div>
+            <ul class="phone-list" id="phone-list"></ul>
+            <p class="msg" id="phone-msg" role="status" aria-live="polite" hidden></p>
+          </div>
+        </details>
+        <details class="phist" id="phist">
+          <summary><span class="eyebrow">History</span><span class="understood" id="phist-n">No prompts yet</span></summary>
+          <div class="phist-body" id="phist-body"></div>
+        </details>
+      </div>
+    </div>
+    <details class="vset" id="vset"><summary><span class="eyebrow">Voice settings</span><span class="more-sub">Microphone, language, on-device recognition</span></summary>
+    <div class="vsettings" role="group" aria-label="Voice settings">
+      <div class="field"><label for="mic-device">Microphone</label>
+        <select id="mic-device"><option value="default">System default</option></select>
+        <p class="hint" id="mic-device-note" role="status" aria-live="polite"></p>
+      </div>
+      <div class="field"><label for="lang">Language</label>
+        <select id="lang"><option value="system" selected>System language</option><option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="es-ES">Espa&ntilde;ol</option><option value="fr-FR">Fran&ccedil;ais</option><option value="de-DE">Deutsch</option></select>
+      </div>
+      <div class="field"><span class="lbl">Recognition</span>
+        <button type="button" role="switch" aria-checked="true" id="ondevice" class="switch"><span class="knob" aria-hidden="true"></span><span class="switch-text" id="ondevice-text">On this Mac: on</span></button>
+      </div>
+      <p class="hint" id="engine-note" hidden></p>
+      <div class="field"><span class="lbl">Shortcut</span><kbd id="sc-key">Option+Space</kbd></div>
+      <p class="privacy"><span class="st done" aria-hidden="true"></span><span><b>Audio is never saved, only text.</b> With on-device recognition off, speech may go to an online service while you talk.</span></p>
+    </div>
+    </details>
+  </section>
+    <div class="panel notice" id="notice" hidden>
+      <span class="st unknown" id="notice-glyph" aria-hidden="true"></span>
+      <div><h2 id="notice-title"></h2><p id="notice-body" class="clamp5"></p></div>
+    </div>
+    <section class="grid" id="spaces" aria-label="Workspaces"></section>
+  <section class="panel pad" id="log-section" aria-labelledby="h-log">
+    <div class="row-between"><h2 class="eyebrow" id="h-log" tabindex="-1">Command log</h2><p class="hint" id="log-note">Newest first.</p></div>
+    <ul class="log" id="log"></ul>
+    <p class="none-note" id="log-empty">No commands yet. Speak with the pill, or type above.</p>
+  </section>
+  <section class="panel pad" id="reports-section" aria-labelledby="h-reports">
+    <div class="row-between"><h2 class="eyebrow" id="h-reports" tabindex="-1">Space reports</h2><p class="hint">One card per space: the latest summary and what to do next.</p></div>
+    <p class="none-note" id="reports-note" hidden></p>
+    <ul class="reports" id="reports"></ul>
+  </section>
+  <details class="more" id="more">
+    <summary><span class="eyebrow">More</span><span class="more-sub">Manage spaces, notifications, routing accuracy, history, this herdr</span></summary>
+    <div class="more-body" id="more-body">
+  <section class="panel pad" id="acc-section" aria-labelledby="h-acc">
+    <div class="row-between"><h2 class="eyebrow" id="h-acc" tabindex="-1">Routing accuracy</h2><p class="hint">From your clicks on Right agent and Wrong agent in the log. Misheard is not counted.</p></div>
+    <p class="none-note" id="acc-note" hidden></p>
+    <div id="acc-body" hidden>
+      <p class="acc-head"><b class="acc-rate" id="acc-rate">No rating yet</b><span id="acc-total"></span></p>
+      <ul class="acc-key" aria-label="How to read the bars">
+        <li><span class="accseg right" aria-hidden="true">&#10003;</span>Right agent</li>
+        <li><span class="accseg wrong" aria-hidden="true">&#10005;</span>Wrong agent</li>
+        <li><span class="accseg unrated" aria-hidden="true">&ndash;</span>Not rated yet</li>
+      </ul>
+      <ul class="acc-bars" id="acc-bars"></ul>
+      <p class="hint" id="acc-more"></p>
+      <div class="inline"><button type="button" class="btn ghost" id="acc-export">Export JSON</button><button type="button" class="btn ghost" id="acc-refresh">Refresh</button></div>
+      <p class="msg" id="acc-msg" role="status" aria-live="polite" hidden></p>
+      <textarea id="acc-json" class="json" readonly rows="10" spellcheck="false" aria-label="Routing accuracy as JSON" hidden></textarea>
+    </div>
+  </section>
+  <section class="panel pad" id="hist-section" aria-labelledby="h-hist">
+    <div class="row-between"><h2 class="eyebrow" id="h-hist" tabindex="-1">History</h2><p class="hint">Commands from earlier runs of the app. This run is in the log above.</p></div>
+    <p class="none-note" id="hist-note" hidden></p>
+    <ul class="log" id="hist"></ul>
+    <div class="inline"><button type="button" class="btn ghost" id="hist-more" hidden>Show more</button><button type="button" class="btn ghost" id="hist-refresh" hidden>Refresh</button></div>
+  </section>
+  <section class="panel pad" id="sys-section" aria-labelledby="h-sys" hidden>
+    <div class="row-between"><h2 class="eyebrow" id="h-sys" tabindex="-1">This herdr</h2><p class="hint">Read only. These checks change nothing and work with Armed off.</p></div>
+    <div class="inline" id="sys-btns" role="group" aria-label="Checks"></div>
+    <p class="hint" id="sys-status" role="status" aria-live="polite"></p>
+    <pre class="term" id="sys-out" tabindex="0" aria-label="Answer from herdr" hidden></pre>
+  </section>
+  <details class="key">
+    <summary>What the shapes mean</summary>
+    <dl>
+      <dt><span class="st working" aria-hidden="true"></span>Working</dt><dd>An agent is running. Green circle with a play mark.</dd>
+      <dt><span class="st blocked" aria-hidden="true"></span>Blocked</dt><dd>Waiting for you: an approval or a question is open. Red triangle with a mark. herdr never answers it for you.</dd>
+      <dt><span class="st done" aria-hidden="true"></span>Done</dt><dd>An agent finished and nobody has looked at the result yet. Blue circle with a tick.</dd>
+      <dt><span class="st idle" aria-hidden="true"></span>Idle</dt><dd>An agent is ready and not working. Hollow ring. This is not the same as unused.</dd>
+      <dt><span class="st unknown" aria-hidden="true"></span>Unknown / no agent</dt><dd>A shell with no agent, or herdr cannot tell. Dashed ring.</dd>
+    </dl>
+    <p>The small squares on a tab are its panes, in the same shapes. The board updates by itself: no reload. Click a tab to open its drawer.</p>
+  </details>
+    </div>
+  </details>
+  </main>
+</div>
+<div class="scrim" id="scrim" aria-hidden="true" hidden></div>
+<aside class="pview panel" id="pview" aria-labelledby="pv-title" hidden>
+  <div class="pv-head">
+    <div>
+      <p class="eyebrow" id="pv-eyebrow">Project</p>
+      <h3 id="pv-title" tabindex="-1">Project</h3>
+      <p class="dr-sub" id="pv-sub"></p>
+    </div>
+    <div class="pv-actions">
+      <button type="button" class="btn ghost" id="pv-refresh" data-tip="Look again for the latest render, running apps and brief.">Refresh</button>
+      <button type="button" class="btn ghost" id="pv-close" aria-label="Close project panel" data-tip="Close this panel and clear the selection.">Close</button>
+    </div>
+  </div>
+  <div class="pv-seg" id="pv-seg" role="group" aria-label="What to show" hidden></div>
+  <div class="pv-body" id="pv-body"></div>
+</aside>
+<aside class="drawer panel" id="drawer" aria-labelledby="dr-title" hidden>
+  <div class="dr-head">
+    <div>
+      <p class="eyebrow" id="dr-eyebrow">Tab</p>
+      <h3 id="dr-title" tabindex="-1">Tab</h3>
+      <p class="dr-sub" id="dr-sub"></p>
+    </div>
+    <button type="button" class="btn ghost" id="dr-close" aria-label="Close drawer">Close</button>
+  </div>
+  <div class="panepick" id="panepick" role="group" aria-label="Panes in this tab"></div>
+  <div class="armed" role="group" aria-label="Safety">
+    <button type="button" role="switch" aria-checked="false" id="armed" class="switch"><span class="knob" aria-hidden="true"></span><span class="switch-text" id="armed-text">Armed: off</span></button>
+    <p class="hint" id="armed-hint">Reading works. Every change (new, rename, move, focus, close) stays locked until you arm. It switches itself off after 5 minutes.</p>
+  </div>
+  <div class="tabbar" id="drtabs" role="tablist" aria-label="Pane tools">
+    <button type="button" role="tab" aria-selected="true" aria-controls="p-read" id="t-read">Read</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-prompt" id="t-prompt" tabindex="-1">Prompt</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-keys" id="t-keys" tabindex="-1">Keys</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-layout" id="t-layout" tabindex="-1">Layout</button>
+  </div>
+  <div role="tabpanel" id="p-read" aria-labelledby="t-read" class="tp">
+    <dl class="facts-dl" id="pane-facts"></dl>
+    <div id="rd-tools" hidden>
+      <p class="callout warn" id="rd-blocked" hidden><span class="st blocked" aria-hidden="true"></span><span>This agent is waiting for an approval. The app never answers approvals by itself. Anything you send from the Prompt or Keys tab answers it, and asks you to type the pane id first.</span></p>
+      <div class="inline">
+        <div class="field grow" id="rd-srcbox"><span class="lbl" id="rd-src-l">Read from</span><div class="segpick" id="rd-src" role="group" aria-labelledby="rd-src-l"></div></div>
+        <button type="button" class="btn ghost" id="rd-refresh">Refresh</button>
+      </div>
+      <div id="rd-more-box"></div>
+      <p class="hint" id="rd-status" role="status" aria-live="off"></p>
+      <pre class="paneread" id="rd-text" tabindex="0" aria-label="Pane text, read only"></pre>
+    </div>
+    <p class="callout" id="read-na"><span class="st unknown" aria-hidden="true"></span><span>Not connected yet: the app does not read pane text yet. The facts above come from the board.</span></p>
+  </div>
+  <div role="tabpanel" id="p-prompt" aria-labelledby="t-prompt" class="tp" hidden>
+    <div id="pr-tools" hidden>
+      <p class="callout warn" id="pr-blocked" hidden><span class="st blocked" aria-hidden="true"></span><span>This agent is waiting for an approval. Anything you send now answers it, so the app asks you to type the pane id first. The app never answers approvals by itself.</span></p>
+      <p class="hint" id="pr-target"></p>
+      <div id="pr-fields"></div>
+      <div class="preview"><p class="pv-h">What will happen</p><p class="pv" id="pr-pv" aria-live="polite"></p></div>
+      <div class="inline"><button type="button" class="btn" id="pr-send" aria-disabled="true">Send prompt</button></div>
+    </div>
+    <p class="callout" id="prompt-na"><span class="st unknown" aria-hidden="true"></span><span>Not connected yet: sending a prompt to a pane needs the pane actions, which the app does not list yet. Use the command bar above to ask the Secretary instead.</span></p>
+  </div>
+  <div role="tabpanel" id="p-keys" aria-labelledby="t-keys" class="tp" hidden>
+    <div id="ky-tools" hidden>
+      <p class="hint" id="ky-target"></p>
+      <div class="keypad" id="ky-keys" role="group" aria-label="Keys to send"></div>
+      <p class="hint" id="ky-hint">Press keys to line them up. Nothing is sent until you press Send keys. Keys marked "asks first" make you type the pane id.</p>
+      <div class="keyqueue" id="ky-queue" role="group" aria-label="Keys lined up"></div>
+      <div class="preview"><p class="pv-h">What will happen</p><p class="pv" id="ky-pv" aria-live="polite"></p></div>
+      <div class="inline"><button type="button" class="btn" id="ky-send" aria-disabled="true">Send keys</button><button type="button" class="btn ghost" id="ky-clear">Clear</button></div>
+      <div id="ky-text-box" hidden>
+        <h4 class="sect">Type text without Enter</h4>
+        <div id="kt-fields"></div>
+        <div class="preview"><p class="pv-h">What will happen</p><p class="pv" id="kt-pv" aria-live="polite"></p></div>
+        <div class="inline"><button type="button" class="btn" id="kt-send" aria-disabled="true">Send text</button></div>
+      </div>
+    </div>
+    <p class="callout" id="keys-na"><span class="st unknown" aria-hidden="true"></span><span>Not connected yet: sending keys to a pane needs the pane actions, which the app does not list yet. Ctrl+C and Esc will ask you to type the pane id when they arrive.</span></p>
+  </div>
+  <div role="tabpanel" id="p-layout" aria-labelledby="t-layout" class="tp" hidden>
+    <div id="lay-pane-box" hidden>
+      <h4 class="sect">Pane <span id="lay-pane"></span></h4>
+      <div id="lay-pane-acts"></div>
+    </div>
+    <h4 class="sect">Tab <span id="lay-tab"></span></h4>
+    <div class="inline"><div class="field grow"><label for="rn-tab">Rename tab</label><input id="rn-tab" type="text" maxlength="80" autocomplete="off"></div><button type="button" class="btn ghost" data-do="rename-tab" data-need="tab.rename" aria-disabled="true">Save</button></div>
+    <div class="inline"><button type="button" class="btn ghost" data-do="focus-tab" data-need="tab.focus" aria-disabled="true">Focus in herdr</button><button type="button" class="btn ghost" data-do="tab-earlier" data-need="tab.move" aria-disabled="true">Move earlier</button><button type="button" class="btn ghost" data-do="tab-later" data-need="tab.move" aria-disabled="true">Move later</button></div>
+    <div class="inline"><div class="field grow"><label for="nw-tab">New tab in this workspace</label><input id="nw-tab" type="text" maxlength="80" autocomplete="off" placeholder="Name"></div><button type="button" class="btn ghost" data-do="new-tab" data-need="tab.create" aria-disabled="true">Create</button></div>
+    <h4 class="sect">Workspace <span id="lay-ws"></span></h4>
+    <div class="inline"><div class="field grow"><label for="rn-ws">Rename workspace</label><input id="rn-ws" type="text" maxlength="80" autocomplete="off"></div><button type="button" class="btn ghost" data-do="rename-ws" data-need="workspace.rename" aria-disabled="true">Save</button></div>
+    <div class="inline"><button type="button" class="btn ghost" data-do="focus-ws" data-need="workspace.focus" aria-disabled="true">Focus in herdr</button></div>
+  </div>
+  <p class="msg" id="dr-msg" role="status" aria-live="polite" hidden></p>
+  <div class="danger" role="group" aria-label="Close">
+    <h4>Close</h4>
+    <p class="hint" id="close-note">Closing ends everything inside. It cannot be undone.</p>
+    <div class="inline" id="close-pane-row" hidden></div>
+    <div class="inline"><button type="button" class="btn ghost danger-btn" data-do="close-tab" data-need="tab.close" aria-disabled="true" aria-describedby="close-note">Close tab</button><button type="button" class="btn ghost danger-btn" data-do="close-ws" data-need="workspace.close" aria-disabled="true" aria-describedby="close-note">Close workspace</button></div>
+    <div class="confirm" id="confirm" hidden>
+      <p><span class="st blocked" aria-hidden="true"></span><span id="confirm-detail"></span></p>
+      <p class="warn-foreign" id="confirm-foreign" hidden>This was not created by this app. Closing it is allowed, but check it is what you mean.</p>
+      <div class="field"><label for="typed" id="typed-label">Type the id to confirm</label><input id="typed" type="text" autocomplete="off" spellcheck="false"></div>
+      <div class="inline"><button type="button" class="btn danger-solid" id="confirm-yes" aria-disabled="true">Yes, close it</button><button type="button" class="btn ghost" id="confirm-no">Keep it</button></div>
+    </div>
+  </div>
+</aside>
+<div class="overlay" id="kbd" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="kbd-title">
+    <h2 id="kbd-title" tabindex="-1">Keyboard shortcuts</h2>
+    <p class="hint">Press ? to open this list, Esc to close it. The ? key does nothing while you are typing in a box.</p>
+    <dl class="keys-dl" id="kbd-list"></dl>
+    <p class="inline"><button type="button" class="btn" id="kbd-close">Close</button></p>
+  </div>
+</div>
+<div class="overlay" id="welcome" hidden>
+  <div class="dialog welcome" role="dialog" aria-modal="true" aria-labelledby="wl-title">
+    <p class="wl-step" id="wl-step"></p>
+    <h2 id="wl-title" tabindex="-1"></h2>
+    <div id="wl-body"></div>
+    <div class="wl-actions">
+      <span class="wl-dots" id="wl-dots"></span>
+      <span class="wl-sp"></span>
+      <button type="button" class="btn ghost" id="wl-skip">Skip</button>
+      <button type="button" class="btn ghost" id="wl-back">Back</button>
+      <button type="button" class="btn" id="wl-next">Next</button>
+    </div>
+  </div>
+</div>
+<p class="sr" id="alert" role="alert"></p>
+<p class="sr" id="log-live" role="status" aria-live="polite"></p>
+<div class="toast" id="banner" role="alert" hidden></div>
+<script src="/app.js"></script>
+<script src="/welcome.js"></script>
+<script src="/spaces.js"></script>
+<script src="/notify.js"></script>
+<script src="/sendto.js"></script>
+<script src="/phone.js"></script>
+<script src="/waiting.js"></script>
+<script src="/selection.js"></script>
+<script src="/preview.js"></script>
+<script src="/vtodo.js"></script>
+<script src="/attach.js"></script>
+<script src="/audio.js"></script>
+<script src="/vendor/three.min.js"></script>
+<script src="/map.js"></script>
+<script src="/tips.js"></script>
+</body>
+</html>

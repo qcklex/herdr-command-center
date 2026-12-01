@@ -1,0 +1,66 @@
+---
+title: A spoken or typed command, from your words to the agent
+---
+stateDiagram-v2
+  state "Ready for a command" as sready_for_a_command
+  state "Before it is sent" as sbefore_it_is_sent {
+    state "Listening" as slistening
+    state "Heard, countdown running" as sheard_countdown_running
+    state "Held: needs your click" as sheld_needs_your_click
+    state "Editing the words" as sediting_the_words
+    slistening --> sheard_countdown_running: words arrive
+    slistening --> sheld_needs_your_click: words arrive [flagged words]
+    sheard_countdown_running --> sediting_the_words: you click Edit
+    sheld_needs_your_click --> sediting_the_words: you click Edit
+    sediting_the_words --> sheard_countdown_running: you save the edit
+    sediting_the_words --> sheld_needs_your_click: you save the edit [flagged words]
+  }
+  state "After it is sent" as safter_it_is_sent {
+    state "Sent, waiting for the Dispatcher" as ssent_waiting_for_the_dispatcher
+    state "Agent checked, about to type" as sagent_checked_about_to_type
+    state "Typed into the agent, following" as styped_into_the_agent_following
+    state "Not done: agent was blocked, nothing typed" as snot_done_agent_was_blocked_nothing_typed
+    state "Agent stopped and waits for you" as sagent_stopped_and_waits_for_you
+    state "Done" as sdone
+    ssent_waiting_for_the_dispatcher --> sagent_checked_about_to_type: the Dispatcher reads the agent
+    sagent_checked_about_to_type --> styped_into_the_agent_following: the Dispatcher types the prompt
+    ssent_waiting_for_the_dispatcher --> snot_done_agent_was_blocked_nothing_typed: the Dispatcher reads the agent [it is blocked]
+    sagent_checked_about_to_type --> snot_done_agent_was_blocked_nothing_typed: the agent became blocked just before [nothing typed]
+    styped_into_the_agent_following --> sagent_stopped_and_waits_for_you: the agent asks for input
+    styped_into_the_agent_following --> sdone: the agent finishes and answers
+    sagent_stopped_and_waits_for_you --> styped_into_the_agent_following: you answered it, the agent goes on
+  }
+  [*] --> sready_for_a_command
+  sready_for_a_command --> slistening: you press the mic
+  sready_for_a_command --> sheard_countdown_running: you type it and press Enter
+  sready_for_a_command --> sheld_needs_your_click: you type it and press Enter [flagged words]
+  sready_for_a_command --> ssent_waiting_for_the_dispatcher: you type it and press Send now
+  sheard_countdown_running --> ssent_waiting_for_the_dispatcher: the pause runs out
+  sheard_countdown_running --> ssent_waiting_for_the_dispatcher: you click Approve or Send now
+  sheld_needs_your_click --> ssent_waiting_for_the_dispatcher: you click Approve or Send now
+  snot_done_agent_was_blocked_nothing_typed --> sready_for_a_command: you start a new command
+  sagent_stopped_and_waits_for_you --> sready_for_a_command: you start a new command
+  sdone --> sready_for_a_command: you start a new command
+  sbefore_it_is_sent --> sready_for_a_command: you cancel, or nothing usable is heard
+  classDef rest fill:#8b96a0,color:#101418
+  classDef you fill:#34c3b3,color:#101418
+  classDef you fill:#34c3b3,color:#101418
+  classDef you fill:#34c3b3,color:#101418
+  classDef run fill:#7aa2ff,color:#101418
+  classDef you fill:#34c3b3,color:#101418
+  classDef run fill:#7aa2ff,color:#101418
+  classDef run fill:#7aa2ff,color:#101418
+  classDef stop fill:#ff7d6e,color:#101418
+  classDef stop fill:#ff7d6e,color:#101418
+  classDef ok fill:#58d27f,color:#101418
+  class sready_for_a_command rest
+  class slistening you
+  class sheard_countdown_running you
+  class sheld_needs_your_click you
+  class ssent_waiting_for_the_dispatcher run
+  class sediting_the_words you
+  class sagent_checked_about_to_type run
+  class styped_into_the_agent_following run
+  class snot_done_agent_was_blocked_nothing_typed stop
+  class sagent_stopped_and_waits_for_you stop
+  class sdone ok

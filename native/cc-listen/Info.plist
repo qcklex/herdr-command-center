@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>local.herdr-command-center.cc-listen</string>
+  <key>CFBundleName</key><string>cc-listen</string>
+  <key>CFBundleVersion</key><string>0.1</string>
+  <key>CFBundleShortVersionString</key><string>0.1</string>
+  <key>NSMicrophoneUsageDescription</key><string>herdr Command Center listens while you hold the push-to-talk key, to turn your voice into a command. Audio is never saved.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>herdr Command Center turns your spoken command into text on this Mac. Audio is never saved.</string>
+</dict>
+</plist>

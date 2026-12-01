@@ -1,0 +1,32 @@
+{
+  "name": "herdr-command-center",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Desktop command center for herdr: a live board of workspaces, tabs, panes and agents, with typed and spoken commands.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.strict.json && tsc -p tsconfig.ui.json",
+    "lint": "eslint .",
+    "featuremap": "node tools/feature_map.mjs",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test": "npm run typecheck && npm run lint && npm run featuremap && npm run test:unit",
+    "test:isolated": "HERDR_TEST_ISOLATED=1 node --test --test-concurrency=1 \"tests/isolated/*.test.mjs\"",
+    "start": "node bin/cc.mjs",
+    "demo": "node tools/demo.mjs",
+    "app": "electron .",
+    "app:demo": "node tools/demo.mjs --app",
+    "app:smoke": "electron . --smoke",
+    "model": "node tools/tla_check.mjs && node tools/tla_chart.mjs --check"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.6",
+    "electron": "45.3.2",
+    "eslint": "10.15.0",
+    "fast-check": "4.10.2",
+    "globals": "17.14.0",
+    "typescript": "7.0.2"
+  },
+  "main": "electron/main.mjs",
+  "license": "Apache-2.0",
+  "author": "Celeeerity LTD"
+}

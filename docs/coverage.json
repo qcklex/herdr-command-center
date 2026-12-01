@@ -1,0 +1,1118 @@
+[
+  {
+    "cli": "herdr machine list",
+    "socket_method": "",
+    "action": "machine.list",
+    "gui_control": "named in the page",
+    "test": "SA03",
+    "status": "exposed-read",
+    "note": "runs `herdr machine list --json`, fixed arguments"
+  },
+  {
+    "cli": "herdr machine status",
+    "socket_method": "",
+    "action": "machine.status",
+    "gui_control": "named in the page",
+    "test": "SA03",
+    "status": "exposed-read",
+    "note": "runs `herdr machine status --json`, fixed arguments, 20 s limit"
+  },
+  {
+    "cli": "herdr machine reconnect",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "asks for a password or key passphrase in a terminal"
+  },
+  {
+    "cli": "herdr machine add",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "saves SSH credentials and installs software on a remote machine"
+  },
+  {
+    "cli": "herdr machine rename",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "edits the saved machine list; not needed by any screen"
+  },
+  {
+    "cli": "herdr machine remove",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "deletes a saved machine and its credentials"
+  },
+  {
+    "cli": "herdr machine enable",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "edits the saved machine list; not needed by any screen"
+  },
+  {
+    "cli": "herdr machine disable",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "edits the saved machine list; not needed by any screen"
+  },
+  {
+    "cli": "herdr api snapshot",
+    "socket_method": "session.snapshot",
+    "action": "",
+    "gui_control": "",
+    "test": "W02",
+    "status": "covered-by-state",
+    "note": "the app's own state cache reads this"
+  },
+  {
+    "cli": "herdr api schema",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "used by this tool to list the socket methods; not an action"
+  },
+  {
+    "cli": "herdr config check",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "local file check; nothing needs it"
+  },
+  {
+    "cli": "herdr config reset-keys",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "backs up config.toml and removes the user's custom keybindings"
+  },
+  {
+    "cli": "herdr channel show",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "nothing needs it"
+  },
+  {
+    "cli": "herdr channel set",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "switches the update channel"
+  },
+  {
+    "cli": "herdr workspace list",
+    "socket_method": "workspace.list",
+    "action": "",
+    "gui_control": "",
+    "test": "W02",
+    "status": "covered-by-state",
+    "note": "the session cache already has it"
+  },
+  {
+    "cli": "herdr workspace create",
+    "socket_method": "workspace.create",
+    "action": "workspace.create",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "AI01",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr workspace get",
+    "socket_method": "workspace.get",
+    "action": "",
+    "gui_control": "",
+    "test": "W02",
+    "status": "covered-by-state",
+    "note": "the session cache already has it"
+  },
+  {
+    "cli": "herdr workspace focus",
+    "socket_method": "workspace.focus",
+    "action": "workspace.focus",
+    "gui_control": "named in the page",
+    "test": "A02",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr workspace rename",
+    "socket_method": "workspace.rename",
+    "action": "workspace.rename",
+    "gui_control": "named in the page",
+    "test": "A02",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr workspace report-metadata",
+    "socket_method": "workspace.report_metadata",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "display-only data that integrations set; the app has no use for writing it"
+  },
+  {
+    "cli": "herdr workspace close",
+    "socket_method": "workspace.close",
+    "action": "workspace.close",
+    "gui_control": "named in the page",
+    "test": "A19",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr worktree list",
+    "socket_method": "worktree.list",
+    "action": "worktree.list",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "SA03",
+    "status": "exposed-read",
+    "note": ""
+  },
+  {
+    "cli": "herdr worktree create",
+    "socket_method": "worktree.create",
+    "action": "worktree.create",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "SY05",
+    "status": "exposed",
+    "note": "typed branch name; makes a branch and a folder"
+  },
+  {
+    "cli": "herdr worktree open",
+    "socket_method": "worktree.open",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "opens an existing checkout, which could be one of the user's real working copies; only create is offered"
+  },
+  {
+    "cli": "herdr worktree remove",
+    "socket_method": "worktree.remove",
+    "action": "worktree.remove",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "SA11",
+    "status": "exposed",
+    "note": "only a worktree this app created in this run; no force option"
+  },
+  {
+    "cli": "herdr tab list",
+    "socket_method": "tab.list",
+    "action": "",
+    "gui_control": "",
+    "test": "W02",
+    "status": "covered-by-state",
+    "note": "the session cache already has it"
+  },
+  {
+    "cli": "herdr tab create",
+    "socket_method": "tab.create",
+    "action": "tab.create",
+    "gui_control": "named in the page",
+    "test": "A02",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr tab get",
+    "socket_method": "tab.get",
+    "action": "",
+    "gui_control": "",
+    "test": "W02",
+    "status": "covered-by-state",
+    "note": "the session cache already has it"
+  },
+  {
+    "cli": "herdr tab focus",
+    "socket_method": "tab.focus",
+    "action": "tab.focus",
+    "gui_control": "named in the page",
+    "test": "A02",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr tab rename",
+    "socket_method": "tab.rename",
+    "action": "tab.rename",
+    "gui_control": "named in the page",
+    "test": "A02",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr tab close",
+    "socket_method": "tab.close",
+    "action": "tab.close",
+    "gui_control": "named in the page",
+    "test": "A19",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr notification show",
+    "socket_method": "notification.show",
+    "action": "notification.show",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "SA12",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr agent list",
+    "socket_method": "agent.list",
+    "action": "",
+    "gui_control": "",
+    "test": "W02",
+    "status": "covered-by-state",
+    "note": "the session cache already has it"
+  },
+  {
+    "cli": "herdr agent get",
+    "socket_method": "agent.get",
+    "action": "",
+    "gui_control": "",
+    "test": "W02",
+    "status": "covered-by-state",
+    "note": "the session cache already has it"
+  },
+  {
+    "cli": "herdr agent read",
+    "socket_method": "agent.read",
+    "action": "pane.read",
+    "gui_control": "named in the page",
+    "test": "PA15",
+    "status": "exposed-read",
+    "note": "pane.read answers with the same shape"
+  },
+  {
+    "cli": "herdr agent send-keys",
+    "socket_method": "agent.send_keys",
+    "action": "pane.send_keys",
+    "gui_control": "named in the page",
+    "test": "PA11",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr agent prompt",
+    "socket_method": "agent.prompt",
+    "action": "agent.prompt",
+    "gui_control": "named in the page",
+    "test": "PA13",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr agent rename",
+    "socket_method": "agent.rename",
+    "action": "agent.rename",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "PN04",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr agent focus",
+    "socket_method": "agent.focus",
+    "action": "pane.focus",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "PA02",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr agent wait",
+    "socket_method": "agent.wait",
+    "action": "agent.wait",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "PN05",
+    "status": "exposed-read",
+    "note": ""
+  },
+  {
+    "cli": "herdr agent attach",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "an interactive terminal attach that needs a real terminal; the app is a window next to herdr, not a terminal"
+  },
+  {
+    "cli": "herdr agent start",
+    "socket_method": "agent.start",
+    "action": "agent.start",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "PN04",
+    "status": "exposed",
+    "note": "typed pane id; starts a real program"
+  },
+  {
+    "cli": "herdr agent explain",
+    "socket_method": "agent.explain",
+    "action": "agent.explain",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "PN04",
+    "status": "exposed-read",
+    "note": ""
+  },
+  {
+    "cli": "herdr pane list",
+    "socket_method": "pane.list",
+    "action": "",
+    "gui_control": "",
+    "test": "W02",
+    "status": "covered-by-state",
+    "note": "the session cache already has it"
+  },
+  {
+    "cli": "herdr pane current",
+    "socket_method": "pane.current",
+    "action": "",
+    "gui_control": "",
+    "test": "W02",
+    "status": "covered-by-state",
+    "note": "the session cache knows the focused pane"
+  },
+  {
+    "cli": "herdr pane get",
+    "socket_method": "pane.get",
+    "action": "",
+    "gui_control": "",
+    "test": "W02",
+    "status": "covered-by-state",
+    "note": "the session cache already has it"
+  },
+  {
+    "cli": "herdr pane layout",
+    "socket_method": "pane.layout",
+    "action": "",
+    "gui_control": "",
+    "test": "W02",
+    "status": "covered-by-state",
+    "note": "layouts are in the session snapshot"
+  },
+  {
+    "cli": "herdr pane process-info",
+    "socket_method": "pane.process_info",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "no screen needs it yet"
+  },
+  {
+    "cli": "herdr pane neighbor",
+    "socket_method": "pane.neighbor",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "no screen needs it yet"
+  },
+  {
+    "cli": "herdr pane edges",
+    "socket_method": "pane.edges",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "no screen needs it yet"
+  },
+  {
+    "cli": "herdr pane focus",
+    "socket_method": "pane.focus",
+    "action": "pane.focus",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "PN01",
+    "status": "exposed",
+    "note": "the app focuses a pane by id; the CLI form moves to a neighbour"
+  },
+  {
+    "cli": "herdr pane resize",
+    "socket_method": "pane.resize",
+    "action": "pane.resize",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "PN01",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr pane zoom",
+    "socket_method": "pane.zoom",
+    "action": "pane.zoom",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "PN01",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr pane read",
+    "socket_method": "pane.read",
+    "action": "pane.read",
+    "gui_control": "named in the page",
+    "test": "PN02",
+    "status": "exposed-read",
+    "note": ""
+  },
+  {
+    "cli": "herdr pane rename",
+    "socket_method": "pane.rename",
+    "action": "pane.rename",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "PN01",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr pane input",
+    "socket_method": "pane.input.set",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "changes where a pane's keystrokes go; a mistake would make a pane silently ignore the user"
+  },
+  {
+    "cli": "herdr pane split",
+    "socket_method": "pane.split",
+    "action": "pane.split",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "PN01",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr pane swap",
+    "socket_method": "pane.swap",
+    "action": "pane.swap",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "PN01",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr pane move",
+    "socket_method": "pane.move",
+    "action": "pane.move",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "PN06",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "herdr pane close",
+    "socket_method": "pane.close",
+    "action": "pane.close",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "PN07",
+    "status": "exposed",
+    "note": "typed pane id; a pane with an agent also needs a second yes"
+  },
+  {
+    "cli": "herdr pane send-text",
+    "socket_method": "pane.send_text",
+    "action": "pane.send_text",
+    "gui_control": "named in the page",
+    "test": "PN02",
+    "status": "exposed",
+    "note": "typed pane id for a shell, a blocked agent, or a line break"
+  },
+  {
+    "cli": "herdr pane send-keys",
+    "socket_method": "pane.send_keys",
+    "action": "pane.send_keys",
+    "gui_control": "named in the page",
+    "test": "PN03",
+    "status": "exposed",
+    "note": "typed pane id for Escape, Ctrl, a shell or a blocked agent"
+  },
+  {
+    "cli": "herdr pane wait-output",
+    "socket_method": "pane.wait_for_output",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "agent.wait covers the common case"
+  },
+  {
+    "cli": "herdr pane run",
+    "socket_method": "pane.send_input",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "runs a command in a pane; pane.send_text with a line break does the same with the typed confirm"
+  },
+  {
+    "cli": "herdr pane report-agent",
+    "socket_method": "pane.report_agent",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "tells herdr what an agent is doing; the app must never fake agent state (only tests do, in the throwaway)"
+  },
+  {
+    "cli": "herdr pane report-agent-session",
+    "socket_method": "pane.report_agent_session",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "same: integrations report agent identity, the app does not"
+  },
+  {
+    "cli": "herdr pane release-agent",
+    "socket_method": "pane.release_agent",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "same: it changes who decides an agent's state"
+  },
+  {
+    "cli": "herdr pane report-metadata",
+    "socket_method": "pane.report_metadata",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "display-only metadata that integrations set"
+  },
+  {
+    "cli": "herdr session list",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "sessions are not shown anywhere yet"
+  },
+  {
+    "cli": "herdr session attach",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "an interactive terminal attach"
+  },
+  {
+    "cli": "herdr session stop",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "stops a whole herdr session and every agent in it"
+  },
+  {
+    "cli": "herdr session delete",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "deletes a stopped session and its saved state"
+  },
+  {
+    "cli": "herdr integration install",
+    "socket_method": "integration.install",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "writes hook files into other programs' config folders"
+  },
+  {
+    "cli": "herdr integration uninstall",
+    "socket_method": "integration.uninstall",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "removes hook files from other programs' config folders"
+  },
+  {
+    "cli": "herdr integration status",
+    "socket_method": "integration.list",
+    "action": "integration.list",
+    "gui_control": "named in the page",
+    "test": "SY01",
+    "status": "exposed-read",
+    "note": ""
+  },
+  {
+    "cli": "herdr completion",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "prints shell completions; not an app function"
+  },
+  {
+    "cli": "herdr update",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "downloads and installs a new herdr, and may restart the server"
+  },
+  {
+    "cli": "herdr server stop",
+    "socket_method": "server.stop",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "stops herdr and every agent in it; no button in this app can do that"
+  },
+  {
+    "cli": "herdr server reload-config",
+    "socket_method": "server.reload_config",
+    "action": "server.reload_config",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "SA05",
+    "status": "exposed",
+    "note": "typed \"reload\""
+  },
+  {
+    "cli": "herdr server agent-manifests",
+    "socket_method": "server.agent_manifests",
+    "action": "server.agent_manifests",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "SY01",
+    "status": "exposed-read",
+    "note": ""
+  },
+  {
+    "cli": "herdr server update-agent-manifests",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "downloads detection rules from the network and replaces the active ones"
+  },
+  {
+    "cli": "herdr server reload-agent-manifests",
+    "socket_method": "server.reload_agent_manifests",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "harmless but nothing needs it"
+  },
+  {
+    "cli": "herdr status server",
+    "socket_method": "ping",
+    "action": "server.status",
+    "gui_control": "named in the page",
+    "test": "SA03",
+    "status": "exposed-read",
+    "note": "answered by the socket ping (version, protocol, capabilities)"
+  },
+  {
+    "cli": "herdr status client",
+    "socket_method": "",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "nothing needs it"
+  },
+  {
+    "cli": "",
+    "socket_method": "server.live_handoff",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "part of herdr updating itself"
+  },
+  {
+    "cli": "",
+    "socket_method": "server.ssh_agent.register",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "hands SSH agent access to the server"
+  },
+  {
+    "cli": "",
+    "socket_method": "product_announcement.dismiss",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "herdr's own UI state"
+  },
+  {
+    "cli": "",
+    "socket_method": "release_notes.dismiss",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "herdr's own UI state"
+  },
+  {
+    "cli": "",
+    "socket_method": "command.invoke",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "runs a command configured in herdr by name"
+  },
+  {
+    "cli": "",
+    "socket_method": "client.window_title.set",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "herdr's own terminal client"
+  },
+  {
+    "cli": "",
+    "socket_method": "client.window_title.clear",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "herdr's own terminal client"
+  },
+  {
+    "cli": "",
+    "socket_method": "client_shell.surface.set",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "herdr's own terminal client"
+  },
+  {
+    "cli": "",
+    "socket_method": "workspace.move",
+    "action": "workspace.move",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "A02",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "",
+    "socket_method": "workspace.move_block",
+    "action": "workspace.move_block",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "A02",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "",
+    "socket_method": "tab.move",
+    "action": "tab.move",
+    "gui_control": "named in the page",
+    "test": "A02",
+    "status": "exposed",
+    "note": ""
+  },
+  {
+    "cli": "",
+    "socket_method": "agent.view.set",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "herdr's own view state"
+  },
+  {
+    "cli": "",
+    "socket_method": "agent.view.clear",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "herdr's own view state"
+  },
+  {
+    "cli": "",
+    "socket_method": "layout.export",
+    "action": "layout.export",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "SA03",
+    "status": "exposed-read",
+    "note": ""
+  },
+  {
+    "cli": "",
+    "socket_method": "layout.apply",
+    "action": "layout.apply",
+    "gui_control": "none named (the page may draw it from the action list)",
+    "test": "SA07",
+    "status": "exposed",
+    "note": "a new tab is one click; replacing a tab needs the typed tab id; panes get label and cwd only, never commands"
+  },
+  {
+    "cli": "",
+    "socket_method": "layout.set_split_ratio",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "pane.resize covers it"
+  },
+  {
+    "cli": "",
+    "socket_method": "pane.focus_direction",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "the app focuses by id"
+  },
+  {
+    "cli": "",
+    "socket_method": "pane.scroll",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "the app reads text instead"
+  },
+  {
+    "cli": "",
+    "socket_method": "pane.clear",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "nothing needs it"
+  },
+  {
+    "cli": "",
+    "socket_method": "pane.edit_scrollback",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "opens scrollback in an editor"
+  },
+  {
+    "cli": "",
+    "socket_method": "pane.selection.read",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "nothing needs it"
+  },
+  {
+    "cli": "",
+    "socket_method": "pane.copy_motion",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "herdr's own copy mode"
+  },
+  {
+    "cli": "",
+    "socket_method": "pane.copy_search",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "herdr's own copy mode"
+  },
+  {
+    "cli": "",
+    "socket_method": "pane.link.activate",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "opens links found in terminal output"
+  },
+  {
+    "cli": "",
+    "socket_method": "pane.link.resolve",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "nothing needs it"
+  },
+  {
+    "cli": "",
+    "socket_method": "pane.clear_agent_authority",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "changes who decides an agent's state"
+  },
+  {
+    "cli": "",
+    "socket_method": "popup.close",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "herdr's own popups"
+  },
+  {
+    "cli": "",
+    "socket_method": "events.subscribe",
+    "action": "",
+    "gui_control": "",
+    "test": "W11",
+    "status": "used-internally",
+    "note": "the state cache"
+  },
+  {
+    "cli": "",
+    "socket_method": "events.wait",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "the app subscribes instead"
+  },
+  {
+    "cli": "",
+    "socket_method": "plugin.link",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "plugins run code inside herdr"
+  },
+  {
+    "cli": "",
+    "socket_method": "plugin.list",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "nothing needs it"
+  },
+  {
+    "cli": "",
+    "socket_method": "plugin.unlink",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "plugins run code inside herdr"
+  },
+  {
+    "cli": "",
+    "socket_method": "plugin.enable",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "plugins run code inside herdr"
+  },
+  {
+    "cli": "",
+    "socket_method": "plugin.disable",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "plugins run code inside herdr"
+  },
+  {
+    "cli": "",
+    "socket_method": "plugin.action.list",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "nothing needs it"
+  },
+  {
+    "cli": "",
+    "socket_method": "plugin.action.invoke",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "plugins run code inside herdr"
+  },
+  {
+    "cli": "",
+    "socket_method": "plugin.log.list",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-yet",
+    "note": "nothing needs it"
+  },
+  {
+    "cli": "",
+    "socket_method": "plugin.pane.open",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "plugins run code inside herdr"
+  },
+  {
+    "cli": "",
+    "socket_method": "plugin.pane.focus",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "plugins run code inside herdr"
+  },
+  {
+    "cli": "",
+    "socket_method": "plugin.pane.close",
+    "action": "",
+    "gui_control": "",
+    "test": "",
+    "status": "not-exposed",
+    "note": "plugins run code inside herdr"
+  }
+]

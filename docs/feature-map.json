@@ -1,0 +1,1199 @@
+{
+  "purpose": "Every feature of herdr Command Center, how a user reaches it and the proof for it. Run: node tools/feature_map.mjs --check (static) or --run [--heavy].",
+  "herdr_commands": {
+    "source": "docs/coverage.json",
+    "note": "every herdr command and socket method mapped to an app action, a test or a reason it is not offered",
+    "proof": {
+      "files": [
+        "tests/unit/coverage.test.mjs"
+      ]
+    }
+  },
+  "features": [
+    {
+      "id": "voice.dictation",
+      "area": "voice",
+      "name": "Dictate a command: push to talk, live words, final text",
+      "reach": "Click the mic, hold it to talk, or press Option+Space; the words appear in the command box",
+      "code": [
+        "core/voice.mjs",
+        "core/voice_rules.mjs",
+        "ui/audio.js"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/voice.test.mjs",
+            "tests/unit/voice_adversarial.test.mjs",
+            "tests/unit/voice_rules.test.mjs",
+            "tests/unit/voice_rules_adversarial.test.mjs",
+            "tests/unit/voice_bridge_adversarial.test.mjs",
+            "tests/unit/listen_reset.test.mjs",
+            "tests/unit/listen_source.test.mjs",
+            "tests/unit/ui_rev.test.mjs",
+            "tests/unit/ui_commands.test.mjs"
+          ]
+        },
+        {
+          "kind": "isolated",
+          "files": [
+            "tests/isolated/voice.test.mjs",
+            "tests/isolated/listen.test.mjs",
+            "tests/isolated/listen_adversarial.test.mjs",
+            "tests/isolated/listen_parent.test.mjs",
+            "tests/isolated/listen_parent_adversarial.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voice.safety-gate",
+      "area": "voice",
+      "name": "Flagged words (send, delete, pay, push...) are never sent without a click",
+      "reach": "Say or type a risky command: the Needs your OK panel holds it until Approve is clicked",
+      "code": [
+        "core/safety.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/safety.test.mjs",
+            "tests/unit/safety_adversarial.test.mjs",
+            "tests/unit/voice_rules.test.mjs",
+            "tests/unit/ui_commandbar_adversarial.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/bridge_api.test.mjs"
+          ],
+          "ids": [
+            "B09",
+            "B10",
+            "B11"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/properties.test.mjs"
+          ],
+          "ids": [
+            "PR01",
+            "PR02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voice.pill",
+      "area": "voice",
+      "name": "Floating pill window for dictation from any app",
+      "reach": "Option+Space anywhere; the pill shows listening, the words and the countdown",
+      "code": [
+        "electron/pill_window.mjs",
+        "ui/pill.js"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_pill.test.mjs",
+            "tests/unit/ui_pill_adversarial.test.mjs",
+            "tests/unit/electron_pill_source.test.mjs"
+          ]
+        },
+        {
+          "kind": "isolated",
+          "files": [
+            "tests/isolated/electron_pill.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voice.settings",
+      "area": "voice",
+      "name": "Microphone choice, language, on-device recognition and permission help",
+      "reach": "Details > voice settings; the app menu File > Microphone; Allow microphone and speech",
+      "code": [
+        "core/voice.mjs",
+        "ui/audio.js"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/bridge_api.test.mjs"
+          ],
+          "ids": [
+            "B13",
+            "B14"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/launch_prefs.test.mjs"
+          ],
+          "ids": [
+            "LP04"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/voice.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routing.resolver",
+      "area": "routing",
+      "name": "Work out which space, tab or agent a command is for; ambiguity needs your OK",
+      "reach": "Say a name ('tell the Growth tab...'); several matches are held, never guessed",
+      "code": [
+        "core/resolver.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/resolver.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routing.understanding",
+      "area": "routing",
+      "name": "Every prompt goes to the Spaces Orchestrator inside an envelope; no agent gets raw words",
+      "reach": "Any command sent from the command bar or the pill",
+      "code": [
+        "core/dispatcher.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/understanding.test.mjs"
+          ]
+        },
+        {
+          "kind": "isolated",
+          "files": [
+            "tests/isolated/dispatch.test.mjs"
+          ]
+        },
+        {
+          "kind": "isolated",
+          "files": [
+            "tests/isolated/understanding.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routing.choose",
+      "area": "routing",
+      "name": "Pick one of these agents for a held command, or re-route a sent one",
+      "reach": "Needs your OK panel and log rows: one button per candidate agent",
+      "code": [
+        "core/dispatcher.mjs",
+        "core/server.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/phase3_api.test.mjs"
+          ],
+          "ids": [
+            "P01",
+            "P02",
+            "P03",
+            "P04",
+            "P05",
+            "P13"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/phase3_adversarial.test.mjs"
+          ],
+          "ids": [
+            "PX01",
+            "PX02",
+            "PX03",
+            "PX04",
+            "PX05",
+            "PX06"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_phase4.test.mjs"
+          ],
+          "ids": [
+            "P401",
+            "P402",
+            "P403",
+            "P404",
+            "P405",
+            "P406",
+            "P407",
+            "P440",
+            "P441",
+            "P442",
+            "P443"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routing.accuracy",
+      "area": "routing",
+      "name": "Mark each routing Right, Wrong agent or Misheard; accuracy per session; JSON export",
+      "reach": "Buttons on every log row; Routing accuracy section",
+      "code": [
+        "core/ledger.mjs",
+        "core/commands.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ledger.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/phase3_api.test.mjs"
+          ],
+          "ids": [
+            "P07",
+            "P08"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/phase3_adversarial.test.mjs"
+          ],
+          "ids": [
+            "PX08"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_phase4.test.mjs"
+          ],
+          "ids": [
+            "P420",
+            "P421",
+            "P422",
+            "P423"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/bridge_api.test.mjs"
+          ],
+          "ids": [
+            "B20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routing.map-select",
+      "area": "routing",
+      "name": "Select a space, tab or agent on the map: dictation goes there",
+      "reach": "Click a planet on the map; the blue bar names who gets the words",
+      "code": [
+        "core/mapselect.mjs",
+        "ui/selection.js"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/mapselect.test.mjs",
+            "tests/unit/map_flow.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "routing.send-to",
+      "area": "routing",
+      "name": "Details > Send to target is obeyed for typed and spoken commands",
+      "reach": "Details > Send to: choose Spaces Orchestrator, a space, a tab or an agent",
+      "code": [
+        "ui/sendto.js",
+        "core/app.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/launch_prefs.test.mjs"
+          ],
+          "ids": [
+            "LP-DISPATCH"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/understanding.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_commands.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dispatch.send",
+      "area": "dispatch",
+      "name": "A command reaches the agent and its status is followed: queued, seen, sent, done or not done, with the answer",
+      "reach": "Send a command; the log row shows the five-step chain and the status",
+      "code": [
+        "core/dispatcher.mjs",
+        "core/commands.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/dispatcher.test.mjs",
+            "tests/unit/dispatcher_adversarial.test.mjs",
+            "tests/unit/understanding.test.mjs"
+          ]
+        },
+        {
+          "kind": "isolated",
+          "files": [
+            "tests/isolated/dispatch.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/properties.test.mjs"
+          ],
+          "ids": [
+            "PR05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dispatch.attachments",
+      "area": "dispatch",
+      "name": "Files dropped on the command box go with the next command: the agent gets their exact paths",
+      "reach": "Drop a screenshot or file anywhere on the window, paste an image into the box, or press Attach files; then send a command",
+      "code": [
+        "core/attachments.mjs",
+        "ui/attach.js",
+        "electron/preload.cjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/attachments.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dispatch.log",
+      "area": "dispatch",
+      "name": "Command log that survives restarts",
+      "reach": "The log under the command bar, newest first",
+      "code": [
+        "core/store.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/store.test.mjs",
+            "tests/unit/store_adversarial.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/bridge_api.test.mjs"
+          ],
+          "ids": [
+            "B23",
+            "B24",
+            "B25"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_commands.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dispatch.history",
+      "area": "dispatch",
+      "name": "History drawer of earlier prompts",
+      "reach": "History drawer; Show more",
+      "code": [
+        "core/prompts.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/prompts.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/phase3_api.test.mjs"
+          ],
+          "ids": [
+            "P06"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/phase3_adversarial.test.mjs"
+          ],
+          "ids": [
+            "PX07"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_phase4.test.mjs"
+          ],
+          "ids": [
+            "P410",
+            "P411",
+            "P412"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dispatch.blocked-answers",
+      "area": "dispatch",
+      "name": "Waiting for you: answer a blocked agent from the app",
+      "reach": "Waiting for you cards: option buttons, yes/no, or typed words",
+      "code": [
+        "core/blocked.mjs",
+        "ui/waiting.js"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/blocked.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/properties.test.mjs"
+          ],
+          "ids": [
+            "PR03b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dispatch.approve-cancel",
+      "area": "dispatch",
+      "name": "Approve, cancel or edit a held or queued command",
+      "reach": "Needs your OK panel; Cancel, Edit, Send now",
+      "code": [
+        "core/server.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/bridge_api.test.mjs"
+          ],
+          "ids": [
+            "B07",
+            "B08",
+            "B12",
+            "B21",
+            "B22",
+            "B29",
+            "B30"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/post_adversarial.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_commands.test.mjs",
+            "tests/unit/ui_commandbar_adversarial.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reports.space",
+      "area": "reports",
+      "name": "Space reports: title, summary and next moves of each section",
+      "reach": "Space reports section of the page",
+      "code": [
+        "core/reports.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/phase3_api.test.mjs"
+          ],
+          "ids": [
+            "P09",
+            "P10",
+            "P11",
+            "P12"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/phase3_adversarial.test.mjs"
+          ],
+          "ids": [
+            "PX09",
+            "PX10",
+            "PX11",
+            "PX12"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_phase4.test.mjs"
+          ],
+          "ids": [
+            "P430",
+            "P431",
+            "P432",
+            "P433",
+            "P434"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control.armed",
+      "area": "control",
+      "name": "Armed switch: nothing is changed in herdr while it is off",
+      "reach": "Armed button in the header; auto-off after five minutes",
+      "code": [
+        "core/armed.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/armed.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/bridge_api.test.mjs"
+          ],
+          "ids": [
+            "B15",
+            "B16",
+            "B17",
+            "B27"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_commands.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/actions.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/properties.test.mjs"
+          ],
+          "ids": [
+            "PR04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control.pane-actions",
+      "area": "control",
+      "name": "Read, prompt, send keys to, and change the layout of a pane or tab",
+      "reach": "Click a tab tile: drawer with Read, Prompt, Keys and Layout",
+      "code": [
+        "core/actions.mjs",
+        "core/herdr_cli.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/actions.test.mjs",
+            "tests/unit/actions_adversarial.test.mjs",
+            "tests/unit/pane_actions.test.mjs",
+            "tests/unit/pane_actions_adversarial.test.mjs",
+            "tests/unit/pane_actions_http_adversarial.test.mjs",
+            "tests/unit/pane_api.test.mjs",
+            "tests/unit/ui_panetools.test.mjs"
+          ]
+        },
+        {
+          "kind": "isolated",
+          "files": [
+            "tests/isolated/actions.test.mjs",
+            "tests/isolated/actions_adversarial.test.mjs",
+            "tests/isolated/pane_actions.test.mjs",
+            "tests/isolated/pane_actions_adversarial.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/properties.test.mjs"
+          ],
+          "ids": [
+            "PR03a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control.system-actions",
+      "area": "control",
+      "name": "This herdr: server, machine, worktree, integration and notification checks and actions",
+      "reach": "This herdr section; named actions",
+      "code": [
+        "core/actions.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/system_actions.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_polish.test.mjs"
+          ],
+          "ids": [
+            "PL13",
+            "PL14",
+            "PL15",
+            "PL16",
+            "PL17"
+          ]
+        },
+        {
+          "kind": "isolated",
+          "files": [
+            "tests/isolated/system_actions.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control.coverage",
+      "area": "control",
+      "name": "Every herdr command and socket method is mapped to an action, a test, or a reason it is not offered",
+      "reach": "docs/coverage.json (node tools/coverage.mjs --check)",
+      "code": [
+        "tools/coverage.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/coverage.test.mjs"
+          ]
+        },
+        {
+          "kind": "command",
+          "cmd": "node tools/coverage.mjs --check"
+        }
+      ]
+    },
+    {
+      "id": "view.dashboard",
+      "area": "view",
+      "name": "Dashboard: status counts, space cards with tab tiles, live updates",
+      "reach": "The main page",
+      "code": [
+        "ui/app.js",
+        "core/model.mjs",
+        "core/state.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/model.test.mjs",
+            "tests/unit/state.test.mjs",
+            "tests/unit/ui_inert.test.mjs",
+            "tests/unit/ui_console.test.mjs",
+            "tests/unit/ui_demo_rows.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_polish.test.mjs"
+          ],
+          "ids": [
+            "PL10",
+            "PL11",
+            "PL12",
+            "PL18",
+            "PL19"
+          ]
+        },
+        {
+          "kind": "isolated",
+          "files": [
+            "tests/isolated/board.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "view.map",
+      "area": "view",
+      "name": "3D map of you, the orchestrator, spaces, tabs and agents",
+      "reach": "Map section; click, drag, scroll, arrow keys",
+      "code": [
+        "ui/map.js"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_console.test.mjs",
+            "tests/unit/map_flow.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "view.spaces",
+      "area": "view",
+      "name": "Open, close and look inside spaces; hide spaces and dividers",
+      "reach": "More > Spaces; View settings",
+      "code": [
+        "ui/spaces.js",
+        "core/view.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/view.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "view.todo-by-tab",
+      "area": "view",
+      "name": "To-do list organised by tab, shown when a space is open",
+      "reach": "Open a space on the map: the To-do by tab drawer",
+      "code": [
+        "core/todos.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/todos.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "view.vault-todo",
+      "area": "view",
+      "name": "To-do drawer: open items from the second brain, Notion and the tabs, read only",
+      "reach": "To-do drawer on the main page",
+      "code": [
+        "core/vault_todos.mjs",
+        "core/notion_todos.mjs",
+        "ui/vtodo.js"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/vault_todos.test.mjs",
+            "tests/unit/notion_todos.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "view.project-panel",
+      "area": "view",
+      "name": "Project panel: live app, latest render and what to test; button tooltips",
+      "reach": "Click a tab card or a space header",
+      "code": [
+        "core/preview.mjs",
+        "ui/preview.js",
+        "ui/tips.js"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/preview.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "view.theme-shortcuts",
+      "area": "view",
+      "name": "Colour theme choice and the shortcuts list",
+      "reach": "Default, Light, Dark buttons; the ? key",
+      "code": [
+        "ui/app.js"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_polish.test.mjs"
+          ],
+          "ids": [
+            "PL01",
+            "PL02",
+            "PL03",
+            "PL04",
+            "PL05",
+            "PL06",
+            "PL07",
+            "PL08",
+            "PL09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "view.welcome-launch",
+      "area": "view",
+      "name": "Welcome tour and opening herdr in Ghostty",
+      "reach": "First start; How it works; Open in Ghostty",
+      "code": [
+        "core/herdr_session.mjs",
+        "ui/welcome.js"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/herdr_session.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/launch_prefs.test.mjs"
+          ],
+          "ids": [
+            "LP01",
+            "LP02",
+            "LP03",
+            "LP05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "view.notifications",
+      "area": "view",
+      "name": "macOS notifications for blocked, finished and failed commands",
+      "reach": "Notifications switches; Send a test notification",
+      "code": [
+        "core/notify.mjs",
+        "ui/notify.js"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/notify.test.mjs"
+          ]
+        },
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/launch_prefs.test.mjs"
+          ],
+          "ids": [
+            "LP06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platform.bridge-security",
+      "area": "platform",
+      "name": "Local bridge accepts only the app: token, Host, Origin, size, rate limits",
+      "reach": "Every request from the page and the pill",
+      "code": [
+        "core/server.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/server.test.mjs",
+            "tests/unit/server_adversarial.test.mjs",
+            "tests/unit/post_adversarial.test.mjs",
+            "tests/unit/bridge_api.test.mjs"
+          ]
+        },
+        {
+          "kind": "isolated",
+          "files": [
+            "tests/isolated/ui_bridge.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platform.herdr-link",
+      "area": "platform",
+      "name": "Connection to herdr: socket client, events, restart recovery, no write to panes the app did not create",
+      "reach": "Automatic",
+      "code": [
+        "core/herdr_client.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/herdr_client.test.mjs"
+          ]
+        },
+        {
+          "kind": "isolated",
+          "files": [
+            "tests/isolated/wire.test.mjs",
+            "tests/isolated/resilience.test.mjs",
+            "tests/isolated/guard.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platform.app",
+      "area": "platform",
+      "name": "Desktop app: window, build and smoke test",
+      "reach": "Herdr Command Center.app",
+      "code": [
+        "electron/main.mjs",
+        "tools/build_app.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/electron_source.test.mjs",
+            "tests/unit/build_app_adversarial.test.mjs"
+          ]
+        },
+        {
+          "kind": "isolated",
+          "files": [
+            "tests/isolated/electron.test.mjs"
+          ]
+        },
+        {
+          "kind": "command",
+          "cmd": "node tools/build_app.mjs --verify",
+          "heavy": true
+        }
+      ]
+    },
+    {
+      "id": "platform.test-workflow",
+      "area": "platform",
+      "name": "Gated test runs and the heavy-job gate",
+      "reach": "node tools/test_workflow.mjs; node tools/feature_map.mjs --run",
+      "code": [
+        "tools/test_workflow.mjs",
+        "tools/heavy_gate.mjs",
+        "tools/feature_map.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/test_workflow.test.mjs",
+            "tests/unit/owned_guard.test.mjs",
+            "tests/unit/feature_map.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platform.demo",
+      "area": "platform",
+      "name": "Demo on a throwaway herdr",
+      "reach": "npm run app:demo",
+      "code": [
+        "tools/demo.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/ui_demo_rows.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platform.static-checks",
+      "area": "platform",
+      "name": "Type check and lint with import bans between core, electron, ui, tools and bin",
+      "reach": "npm test",
+      "code": [
+        "tools/feature_map.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "command",
+          "cmd": "npm run typecheck"
+        },
+        {
+          "kind": "command",
+          "cmd": "npm run lint"
+        }
+      ]
+    },
+    {
+      "id": "platform.model-check",
+      "area": "platform",
+      "name": "The command flow is a TLA+ model checked with TLC, drawn as a statechart",
+      "reach": "npm run model checks the safety rules over every order of events and redraws model/command-flow.svg and .mmd",
+      "code": [
+        "tools/tla_check.mjs",
+        "tools/tla_chart.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/statechart.test.mjs"
+          ]
+        },
+        {
+          "kind": "command",
+          "cmd": "node tools/tla_check.mjs"
+        },
+        {
+          "kind": "command",
+          "cmd": "node tools/tla_chart.mjs --check"
+        }
+      ]
+    },
+    {
+      "id": "phone.door",
+      "area": "phone",
+      "name": "A paired iPhone sends commands and reads the board and replies through a door that listens on this Mac only",
+      "reach": "Desktop: open the Phone drawer, Turn on, Pair a phone. iPhone: open the Mac's Tailscale address in Safari, type the code, then say or type a command",
+      "code": [
+        "phone/devices.mjs",
+        "phone/gate.mjs",
+        "phone/control.mjs",
+        "phone/tailscale.mjs",
+        "phone/ui/app.js",
+        "phone/ui/index.html",
+        "phone/ui/app.css",
+        "ui/phone.js"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/phone_devices.test.mjs",
+            "tests/unit/phone_gate.test.mjs",
+            "tests/unit/phone_control.test.mjs",
+            "tests/unit/phone_app.test.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "platform.plugin",
+      "area": "platform",
+      "name": "herdr can install the Command Center as a plugin and open it from a session",
+      "reach": "In herdr: install the plugin, then run the plugin action Open Command Center",
+      "code": [
+        "herdr-plugin.toml",
+        "bin/plugin_open.mjs",
+        "bin/plugin_build_voice.mjs",
+        "core/second_start.mjs"
+      ],
+      "proof": [
+        {
+          "kind": "unit",
+          "files": [
+            "tests/unit/plugin_manifest.test.mjs",
+            "tests/unit/second_start.test.mjs"
+          ]
+        }
+      ]
+    }
+  ]
+}

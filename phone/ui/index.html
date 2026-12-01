@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Command Center">
+<meta name="theme-color" content="#101418">
+<title>Command Center</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main id="pair" hidden>
+  <h1>Command Center</h1>
+  <p>Pair this phone with the Mac. In the Command Center on the Mac, open Phone and press "Pair a phone". Type the code it shows.</p>
+  <form id="pair-form">
+    <label for="pair-code">Code from the Mac</label>
+    <input id="pair-code" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" autocorrect="off" spellcheck="false" maxlength="12" required>
+    <label for="pair-name">Name for this phone</label>
+    <input id="pair-name" maxlength="40" value="iPhone">
+    <button type="submit">Pair</button>
+  </form>
+  <p class="msg" id="pair-msg" role="alert"></p>
+</main>
+<main id="app" hidden>
+  <header>
+    <h1>Command Center</h1>
+    <p id="link" role="status"><span class="dot" id="link-dot" aria-hidden="true"></span><span id="link-text">Connecting</span></p>
+  </header>
+  <section id="waiting" aria-labelledby="h-waiting" hidden>
+    <h2 id="h-waiting">Waiting for you on the Mac</h2>
+    <ul id="waiting-list"></ul>
+    <p class="hint">These need a click on the Mac. They cannot be approved from the phone.</p>
+  </section>
+  <details id="board">
+    <summary><span>Board</span><span id="board-sum"></span></summary>
+    <div id="board-body"></div>
+  </details>
+  <section aria-labelledby="h-log">
+    <h2 id="h-log">Commands and replies</h2>
+    <ol id="log" reversed></ol>
+    <p class="hint" id="log-empty">Nothing sent yet.</p>
+  </section>
+  <form id="send">
+    <p class="msg" id="send-msg" role="status" aria-live="polite"></p>
+    <div class="row">
+      <label class="sr" for="text">Command</label>
+      <textarea id="text" rows="2" maxlength="2000" placeholder="Say or type a command" enterkeyhint="send"></textarea>
+      <button type="button" id="mic" aria-pressed="false" hidden>Talk</button>
+      <button type="submit" id="go">Send</button>
+    </div>
+    <p class="hint" id="mic-hint">You can also use the microphone key on the keyboard.</p>
+  </form>
+  <p class="foot"><button type="button" id="forget">Unpair this phone</button></p>
+</main>
+<noscript>This page needs JavaScript.</noscript>
+<script src="/app.js"></script>
+</body>
+</html>
